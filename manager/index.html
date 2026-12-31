@@ -64,8 +64,10 @@ fieldset{border:0;padding:0;margin:0}legend,.lab{font-weight:600;margin-bottom:7
 #send{min-height:56px;font-size:18px;background:var(--green);color:#fff}
 @media(max-width:760px){#f{grid-template-columns:minmax(0,1fr)}.shot{min-height:260px}}
 </style>
-<style>.gate{max-width:440px;margin:auto;padding-block:40px 60px;display:grid;gap:18px}.gate button{background:var(--green);color:#fff;min-height:54px}.hint{color:var(--soft);font-size:14px}.set{display:grid;gap:14px;max-width:440px;margin-top:20px}</style>
-<div class="wrap"><form id="login" class="gate" hidden><h2 id="lh">سجل دخولك</h2><label id="lu"><span class="lab">اليوزر</span><input id="user" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label><span class="lab" id="lc">الرمز</span><input id="code" type="password" inputmode="numeric" autocomplete="current-password"></label><p id="lerr" class="err" role="alert" hidden></p><button>دخول</button><p class="hint" id="lhint">ما عندك يوزر ورمز؟ اطلبهم من المدير.</p></form>
+<style>#pick{padding-block:28px 60px;max-width:760px;margin:auto}#pick h2{font-size:28px}#names{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin:18px 0 22px}#names button{text-align:start;border:1.5px solid var(--line);background:var(--field);padding:12px 16px;min-height:64px}#names b{display:block;font-size:17px}#names span{color:var(--soft);font-size:14px}#lw b{display:block;font-size:20px}.gate #lback{background:none;color:inherit;border:1.5px solid var(--line);min-height:46px}
+.gate{max-width:440px;margin:auto;padding-block:40px 60px;display:grid;gap:18px}.gate button{background:var(--green);color:#fff;min-height:54px}.hint{color:var(--soft);font-size:14px}.set{display:grid;gap:14px;max-width:440px;margin-top:20px}</style>
+<div class="wrap"><div id="pick" hidden><h2>منو إنت؟</h2><p class="hint">اضغط على اسمك. أول مرة تختار رمزك، وبعدها تدخل بيه.</p><div id="names"></div><p class="hint">اسمك مو موجود؟ كول للمدير يضيفك.</p></div>
+<form id="login" class="gate" hidden><h2 id="lh">سجل دخولك</h2><p id="lw" hidden></p><label id="lu"><span class="lab">اليوزر</span><input id="user" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label><span class="lab" id="lc">الرمز</span><input id="code" type="password" inputmode="numeric" autocomplete="current-password"></label><label id="l2" hidden><span class="lab">اكتبه مرة ثانية</span><input id="code2" type="password" inputmode="numeric" autocomplete="new-password"></label><p id="lerr" class="err" role="alert" hidden></p><button id="lb">دخول</button><button type="button" id="lback" hidden>مو أنت؟ ارجع للأسماء</button><p class="hint" id="lhint">ما عندك يوزر ورمز؟ اطلبهم من المدير.</p></form>
 <form id="setup" class="gate" hidden><h2>أول تشغيل: اختار رمز المدير</h2><label><span class="lab">رمز المدير</span><input id="sa" type="password" inputmode="numeric" autocomplete="new-password"><span class="hint">4 أرقام أو أكثر. لا تختار 1234 أو سنة ميلادك.</span></label><p id="serr" class="err" role="alert" hidden></p><button>احفظ وابدي</button></form></div>
 <main id="app" hidden>
 <style>
@@ -179,15 +181,15 @@ header #hSay{margin:10px 0 0;opacity:1;font-weight:600}
 .s-new{background:#c4201d;color:#fff}.s-doing{background:var(--tag);color:#1c1700}.s-done{background:var(--green);color:#fff}
 #empty{text-align:center;padding:60px 16px;border:2px dashed var(--line);border-radius:14px}#empty p{color:var(--soft);margin:6px 0 16px}
 summary{min-height:44px;cursor:pointer;font-weight:600}
-#mng form{display:flex;gap:8px;max-width:440px;margin-top:10px}#mng form button{flex:none}#mlist{margin-top:10px}#mng #sf{flex-wrap:wrap}#sf input{flex:1 1 150px;width:auto}#slist div{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);max-width:640px}#slist span{color:var(--soft)}#slist b{display:block}#slist .a{display:flex;flex:none}#codes{background:light-dark(#fff6cf,#2d2708);border-radius:12px;padding:16px;margin-top:14px;max-width:640px}#codes>div{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}#codes code{font-size:17px;font-weight:700}#codes .a{display:flex;gap:8px}#codes a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--green);color:#fff;text-decoration:none;font-weight:600}
+#mng form{display:flex;gap:8px;max-width:440px;margin-top:10px}#mng form button{flex:none}#mlist{margin-top:10px}#mng #sf{flex-wrap:wrap}#sf input{flex:1 1 150px;width:auto}#slist div{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);max-width:640px}#slist span{color:var(--soft)}#slist b{display:block}#slist .a{display:flex;flex:none;flex-wrap:wrap;justify-content:flex-end}#slist .a button{padding-inline:11px}#mng .pin{margin:8px 0;width:100%}#codes{background:light-dark(#fff6cf,#2d2708);border-radius:12px;padding:16px;margin-top:14px;max-width:640px}#codes>div{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}#codes code{font-size:17px;font-weight:700}#codes .a{display:flex;gap:8px}#codes a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--green);color:#fff;text-decoration:none;font-weight:600}
 </style>
 <section id="v-set" class="wrap" hidden><div id="mng"><h2>الأقسام</h2><form id="mf"><input id="mname" maxlength="40" placeholder="اسم القسم الجديد" aria-label="اسم القسم الجديد"><button class="main">أضف</button></form><div class="chips" id="mlist"></div>
-<h2 style="margin-top:30px">الموظفين ودخولهم</h2><p class="hint">كل موظف إله يوزر ورمز. الرمز ينعرض مرة وحدة، فدزه إله رأساً.</p><div id="slist"></div><form id="sf"><input id="sname" maxlength="60" placeholder="اسم الموظف" aria-label="اسم الموظف"><input id="sdept" maxlength="60" list="dl" placeholder="القسم" aria-label="قسم الموظف"><input id="suser" maxlength="30" dir="ltr" autocapitalize="none" spellcheck="false" placeholder="username" aria-label="يوزر الموظف بالإنجليزي"><datalist id="dl"></datalist><button class="main">احفظ</button></form>
-<p class="hint">حتى تبدل قسم موظف أو يوزره، اكتب نفس اسمه ويا التعديل واحفظ.</p>
-<p style="margin-top:12px"><button type="button" class="main" id="allc">سوي رموز للي ما عندهم</button></p><div id="codes" hidden></div>
+<h2 style="margin-top:30px">الموظفين ودخولهم</h2><p class="hint">كل موظف يختار رمزه أول مرة يدخل. وإذا تريد، حدد رمزه إنت. «تصفير» يمسح الرمز ويخليه يختار واحد جديد.</p><div id="slist"></div><form id="sf"><input id="sname" maxlength="60" placeholder="اسم الموظف" aria-label="اسم الموظف"><input id="sdept" maxlength="60" list="dl" placeholder="القسم" aria-label="قسم الموظف"><datalist id="dl"></datalist><button class="main">احفظ</button></form>
+<p class="hint">حتى تبدل قسم موظف، اكتب نفس اسمه ويا القسم الجديد واحفظ.</p>
+<p style="margin-top:12px"><button type="button" class="ghost" id="zall">صفّر رموز الكل</button></p><div id="codes" hidden></div>
 <h2 style="margin-top:30px">وصف موظف الشهر</h2><p class="hint">يطلع للموظفين فوق الترتيب. اكتب شنو فائدة المسابقة والجائزة.</p><form id="abf" style="flex-direction:column;align-items:flex-start"><textarea id="abt" maxlength="1000" aria-label="وصف موظف الشهر" placeholder="مثلاً: أكثر موظف يجمع نجمات بالشهر يصير موظف الشهر وياخذ جائزة"></textarea><button class="main">احفظ الوصف</button></form>
 <h2 style="margin-top:30px">صفحة دليلك</h2><p class="hint">تطلع للموظفين بتبويب «دليلك». السطر اللي يبدي بـ # عنوان، وبـ - نقطة، وبـ ! جملة بارزة.</p><form id="gf" style="flex-direction:column;align-items:flex-start"><textarea id="gt" maxlength="5000" rows="12" aria-label="نص صفحة دليلك"></textarea><button class="main">احفظ الدليل</button></form>
-<h2 style="margin-top:30px">رابط الموظفين</h2><p class="hint">نفس الرابط للكل، وكل واحد يدخل بيوزره.</p><p id="slink" dir="ltr" style="overflow-wrap:anywhere;text-align:right;margin:8px 0"></p>
+<h2 style="margin-top:30px">رابط الموظفين</h2><p class="hint">نفس الرابط للكل. دزه كامل، لأن بدون آخره ما تطلع الأسماء.</p><p id="slink" dir="ltr" style="overflow-wrap:anywhere;text-align:right;margin:8px 0"></p>
 <button type="button" class="main" id="copy">انسخ الرابط</button>
 <h2 style="margin-top:30px">رمز المدير</h2><form id="ca"><input id="nca" type="password" inputmode="numeric" autocomplete="new-password" placeholder="رمز جديد، 4 أرقام أو أكثر" aria-label="رمز مدير جديد"><button class="ghost">بدّل</button></form></div></section>
 <section id="deny" class="wrap" hidden><h2 id="dnT">جاري التحقق…</h2><p id="dnP"></p><a class="main" id="dnA" href="#new" hidden>افتح صفحة الموظفين</a></section>
@@ -239,7 +241,7 @@ const depts=()=>[...new Set([...staff.map(x=>x.dept),...extra.map(d=>d.name),...
 const picked=n=>document.querySelector(`input[name=${n}]:checked`)?.value||'';
 const show=(e,t)=>{e.textContent=t||'';e.hidden=!t};
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
-const ERR={weak:'الرمز قصير. 4 أرقام على الأقل.',wait:'محاولات غلط هواي. انتظر ربع ساعة وجرب.',code:PAGE==='staff'?'اليوزر أو الرمز غلط.':'الرمز غلط.',user:'هذا اليوزر مستخدم أو مو صحيح. اكتبه بحروف إنجليزية وأرقام بدون فراغ.',key:'رابط التشغيل الأول غير صحيح. افتح الرابط الكامل اللي وصلك.',photo:'الصورة ما مقبولة. جرب غيرها.',big:'الصورة كبيرة هواي.',done:'التطبيق مضبوط من قبل. افتح الرابط العادي للوحة.',none:'ما لكيناها، يمكن انحذفت.'};
+const ERR={weak:'الرمز قصير. 4 أرقام على الأقل.',link:'افتح الرابط الكامل اللي دزه المدير.',taken:'هذا الاسم عليه رمز. ادخل بيه، وإذا مو إنت سويته كول للمدير يصفّره.',wait:'محاولات غلط هواي. انتظر ربع ساعة وجرب.',code:PAGE==='staff'?'اليوزر أو الرمز غلط.':'الرمز غلط.',user:'هذا اليوزر مستخدم أو مو صحيح. اكتبه بحروف إنجليزية وأرقام بدون فراغ.',key:'رابط التشغيل الأول غير صحيح. افتح الرابط الكامل اللي وصلك.',photo:'الصورة ما مقبولة. جرب غيرها.',big:'الصورة كبيرة هواي.',done:'التطبيق مضبوط من قبل. افتح الرابط العادي للوحة.',none:'ما لكيناها، يمكن انحذفت.'};
 const errText=e=>ERR[e?.code]||'ما انحفظت. شيّك الإنترنت وجرب مرة ثانية.';
 // كل صفحة إلها دخولها، حتى إذا انفتحت الاثنين بنفس الجهاز
 const TK='sr_token_'+PAGE;let tokenMem=store.get(TK)||'';const setToken=t=>{tokenMem=t;store.set(TK,t)};
@@ -250,7 +252,22 @@ async function api(act,body){
   if(j.error==='login')gate('login');
   if(!r.ok||j.error)throw{code:j.error||'server'};if(j.token)setToken(j.token);return j;
 }
-const gate=g=>{if(g!=='app'&&PAGE==='manager')show($('sys'),'');$('login').hidden=g!=='login';$('hero').hidden=PAGE!=='staff'||g!=='app';if(g==='login')show($('sys'),'');$('setup').hidden=g!=='setup';$('app').hidden=$('nav').hidden=g!=='app'};
+const gate=g=>{if(g!=='login')$('pick').hidden=true;if(g!=='app'&&PAGE==='manager')show($('sys'),'');$('login').hidden=g!=='login';$('hero').hidden=PAGE!=='staff'||g!=='app';if(g==='login'){show($('sys'),'');if(PAGE==='staff')askWho()}$('setup').hidden=g!=='setup';$('app').hidden=$('nav').hidden=g!=='app'};
+// دخول الموظف: يختار اسمه من القائمة، وأول مرة يثبت رمزه
+const KEY=new URLSearchParams(location.search).get('k')||store.get('sr_key')||'';let who=null,names=null;
+if(PAGE==='staff'&&KEY)store.set('sr_key',KEY);
+async function askWho(){
+  if(!KEY)return;$('login').hidden=true;$('pick').hidden=true;
+  try{names=(await api('names',{key:KEY})).names}catch(x){if(x?.code==='link'){$('login').hidden=false;return}return show($('sys'),'ماكو اتصال بالسيرفر. حدّث الصفحة وجرب.')}
+  $('names').replaceChildren(...names.map(n=>{const b=make('button');b.type='button';b.append(make('b','',n.name),make('span','',n.dept+(n.has?'':' · أول دخول')));b.onclick=()=>choose(n);return b}));
+  const last=names.find(n=>String(n.id)===store.get('sr_who'));last?choose(last):choose(null);
+}
+function choose(n){
+  who=n;$('pick').hidden=!!n;$('login').hidden=!n;show($('lerr'),'');$('login').reset();if(!n)return;
+  $('lu').hidden=true;$('lback').hidden=false;$('lw').hidden=false;$('lw').replaceChildren(make('b','',n.name),make('span','',n.dept));
+  $('lh').textContent=n.has?'هلا بيك':'أول دخول: اختار رمزك';$('lc').textContent=n.has?'رمزك':'رمز جديد، 4 أرقام أو أكثر';$('l2').hidden=n.has;$('lb').textContent=n.has?'دخول':'ثبت الرمز وادخل';
+  $('lhint').textContent=n.has?'نسيت رمزك؟ كول للمدير يصفّره.':'احفظ رمزك ولا تنطيه لأحد، لأن النجمات تنحسب باسمك.';$('code').autocomplete=n.has?'current-password':'new-password';$('code').focus();
+}
 let tt;const toast=t=>{show($('toast'),t);clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3500)};
 function chips(box,name,opts,sel,on){
   box.replaceChildren(...opts.map(([v,t],i)=>{const l=make('label'),r=make('input');r.type='radio';r.name=name;r.value=v;r.id=name+i;r.checked=v===sel;if(on)r.onchange=()=>on(v);l.append(r,make('span','',t));return l}));
@@ -388,27 +405,26 @@ function draw(){
   if(loaded){$('eT').textContent=notes.length?'ماكو ملاحظات بهذا الاختيار':'بعد ماكو ملاحظات';$('eP').textContent=notes.length?'بدّل القسم أو الحالة.':'أول ملاحظة يدزها أي موظف راح تطلع هنا.';$('eB').hidden=!!notes.length}
   $('mlist').replaceChildren(...extra.map(x=>{const b=make('button','ghost','حذف '+x.name);b.type='button';b.onclick=()=>api('dept-del',{id:x.id}).then(load).catch(z=>toast(errText(z)));return b}));
 }
-const siteUrl=new URL(PAGE==='manager'?'../':'./',location.href.split(/[?#]/)[0]).href;
-async function newCodes(id){
-  try{const j=await api('staff-code',id?{id}:{});await load();if(!j.codes.length)return toast('كل الموظفين عندهم رموز');
-    const box=$('codes');box.hidden=false;box.replaceChildren(make('b','','دز لكل واحد رمزه هسه. من تطلع من الصفحة ما ينعرض مرة ثانية.'),...j.codes.map(c=>{const e=make('div'),t=make('span'),k=make('code','',c.username+'  '+c.code),a=make('span','a'),b=make('button','ghost','انسخ'),w=make('a','','واتساب');k.dir='ltr';
-      const msg=`هلا ${c.name}، هذا دخولك لتطبيق ملاحظات الشوروم:\n${siteUrl}\nاليوزر: ${c.username}\nالرمز: ${c.code}\nلا تنطي رمزك لأحد.`;
-      t.append(make('b','',c.name),make('br'),k);b.type='button';b.onclick=()=>navigator.clipboard.writeText(msg).then(()=>toast('انسخت رسالة '+c.name),()=>toast('ما انسخت. اكتبها بإيدك'));w.href='https://wa.me/?text='+encodeURIComponent(msg);w.target='_blank';w.rel='noopener noreferrer';a.append(b,w);e.append(t,a);return e}));
-    box.scrollIntoView({behavior:'smooth',block:'start'});
-  }catch(x){toast(errText(x))}
+let siteUrl='';
+let zArm=0;$('zall').onclick=()=>{if(!zArm){zArm=1;$('zall').textContent='متأكد؟ كل الموظفين يطلعون ويختارون رموز جديدة';return}zArm=0;$('zall').textContent='صفّر رموز الكل';api('staff-code',{all:true}).then(()=>{toast('تصفرت كل الرموز');return load()}).catch(x=>toast(errText(x)))};
+function sendCode(x,v){
+  const box=$('codes'),e=make('div'),t=make('span'),a=make('span','a'),b=make('button','ghost','انسخ'),w=make('a','','واتساب'),k=make('code','',v);k.dir='ltr';
+  const msg=`هلا ${x.name}، هذا دخولك لتطبيق ملاحظات الشوروم:\n${siteUrl}\nاضغط على اسمك، ورمزك: ${v}\nلا تنطي رمزك لأحد.`;
+  t.append(make('b','',x.name),make('br'),k);b.type='button';b.onclick=()=>navigator.clipboard.writeText(msg).then(()=>toast('انسخت الرسالة'),()=>toast('ما انسخت. اكتبها بإيدك'));w.href='https://wa.me/?text='+encodeURIComponent(msg);w.target='_blank';w.rel='noopener noreferrer';a.append(b,w);e.append(t,a);
+  box.hidden=false;box.replaceChildren(make('b','','انحفظ الرمز. دزه للموظف:'),e);box.scrollIntoView({behavior:'smooth',block:'center'});
 }
-$('allc').onclick=()=>newCodes();
 function drawStaff(){
-  $('slist').replaceChildren(...staff.map(x=>{const w=make('div'),t=make('p'),a=make('span','a'),c=make('button','','رمز جديد'),b=make('button','danger','حذف');
-    t.append(make('b','',x.name),make('span','',x.dept+' · '+(x.username||'بدون يوزر')+(x.code?'':' · ما عنده رمز')));
-    let arm=0;c.type=b.type='button';c.onclick=()=>{if(x.code&&!arm){arm=1;c.textContent='متأكد؟ القديم يتوقف';return}newCodes(x.id)};
-    let del=0;b.setAttribute('aria-label','حذف '+x.name);b.onclick=()=>{if(!del){del=1;b.textContent='متأكد؟';return}api('staff-del',{id:x.id}).then(load).catch(z=>toast(errText(z)))};a.append(c,b);w.append(t,a);return w}));
-  $('allc').hidden=!staff.some(x=>!x.code);
+  $('slist').replaceChildren(...staff.map(x=>{const w=make('div'),t=make('p'),a=make('span','a'),c=make('button','','حدد رمز'),z=make('button','','تصفير'),b=make('button','danger','حذف');
+    t.append(make('b','',x.name),make('span','',x.dept+' · '+(x.code?'عنده رمز':'بعده ما اختار رمز')));c.type=z.type=b.type='button';z.hidden=!x.code;
+    c.onclick=()=>{const f=make('form','pin'),i=make('input'),o=make('button','main','احفظ');i.inputMode='numeric';i.maxLength=40;i.placeholder='رمز '+x.name;i.setAttribute('aria-label','رمز جديد لـ '+x.name);f.append(i,o);w.replaceChildren(f);i.focus();
+      f.onsubmit=async e=>{e.preventDefault();const v=i.value.trim();if(v.length<4)return toast(ERR.weak);o.disabled=true;try{await api('staff-code',{id:x.id,code:v});await load();drawStaff();sendCode(x,v)}catch(q){toast(errText(q));o.disabled=false}}};
+    let arm=0,del=0;z.onclick=()=>{if(!arm){arm=1;z.textContent='متأكد؟';return}api('staff-code',{id:x.id,code:''}).then(()=>{toast('تصفّر رمز '+x.name);return load()}).catch(q=>toast(errText(q)))};
+    b.setAttribute('aria-label','حذف '+x.name);b.onclick=()=>{if(!del){del=1;b.textContent='متأكد؟';return}api('staff-del',{id:x.id}).then(load).catch(q=>toast(errText(q)))};a.append(c,z,b);w.append(t,a);return w}));
   $('dl').replaceChildren(...depts().map(d=>{const o=make('option');o.value=d;return o}));
   drawDepts();drawDash();
 }
 $('sf').onsubmit=async e=>{e.preventDefault();const name=$('sname').value.trim(),dept=$('sdept').value.trim();if(!name||!dept)return toast('اكتب الاسم والقسم');
-  try{await api('staff-add',{name,dept,username:$('suser').value.trim()});load();$('sf').reset();toast('انحفظ الموظف')}catch(x){toast(errText(x))}};
+  try{await api('staff-add',{name,dept});load();$('sf').reset();toast('انحفظ الموظف')}catch(x){toast(errText(x))}};
 $('q').oninput=draw;$('eB').onclick=()=>location.hash='new';
 $('mf').onsubmit=async e=>{e.preventDefault();const v=$('mname').value.trim();if(!v||depts().includes(v))return;try{await api('dept-add',{name:v});load();$('mname').value='';toast('انضاف القسم')}catch(x){toast(errText(x))}};
 
@@ -494,8 +510,7 @@ $('ddel').onclick=async()=>{
 
 // الاتصال
 function merge(){notes=all.map(d=>({id:d.id,s:JSON.stringify(d)+admin,d}));drawDepts();draw()}
-$('slink').textContent=siteUrl;
-function take_(j){extra=j.depts;staff=j.staff;board=j.board||{};asks=j.asks||[];me=j.me||null;setAbout(j.about||'');setGuide(j.guide||'');applyMe();merge();drawStaff()}
+function take_(j){extra=j.depts;staff=j.staff;board=j.board||{};asks=j.asks||[];me=j.me||null;setAbout(j.about||'');setGuide(j.guide||'');if(j.key){siteUrl=new URL('../?k='+j.key,location.href.split(/[?#]/)[0]).href;$('slink').textContent=siteUrl}applyMe();merge();drawStaff()}
 async function load(){
   if(!tokenMem&&PAGE==='staff')return gate('login');
   try{
@@ -507,7 +522,15 @@ async function load(){
   }catch(e){if(e?.code==='login'){setToken('');store.set('sr_cache','')}else show($('sys'),ERR[e?.code]||'ماكو اتصال بالسيرفر. راح نحاول مرة ثانية.')}
 }
 const code=(form,err,act,get)=>$(form).onsubmit=async e=>{e.preventDefault();show($(err),'');try{await api(act,get());rev=0;$(form).reset();await load()}catch(x){show($(err),errText(x))}};
-code('login','lerr','login',()=>({code:$('code').value,page:PAGE,user:$('user').value.trim()}));
+$('lback').onclick=()=>{store.set('sr_who','');choose(null)};
+$('login').onsubmit=async e=>{
+  e.preventDefault();show($('lerr'),'');const c=$('code').value.trim(),first=who&&!who.has;
+  if(c.length<4)return show($('lerr'),ERR.weak);if(first&&c!==$('code2').value.trim())return show($('lerr'),'الرمزين مو نفس الشي. اكتبهم مرة ثانية.');
+  $('lb').disabled=true;
+  try{await api(first?'claim':'login',first?{key:KEY,id:who.id,code:c}:{code:c,page:PAGE,...(who?{id:who.id}:{user:$('user').value.trim()})});if(who)store.set('sr_who',String(who.id));rev=0;$('login').reset();await load()}
+  catch(x){if(x?.code==='taken'){who.has=true;choose(who)}show($('lerr'),x?.code==='code'&&who?'الرمز غلط.':errText(x))}
+  $('lb').disabled=false;
+};
 code('setup','serr','setup',()=>({admin:$('sa').value,key:SETUP}));
 $('other').onclick=()=>{if(!$('fdw').hidden)return ownDept();$('fdw').hidden=false;$('other').textContent='رجعها لقسمي'};
 chips($('tper'),'tp',[['0','هذا الشهر'],['1','الشهر الماضي'],['2','كل الوقت']],'0',v=>{tp=+v;drawTop()});
