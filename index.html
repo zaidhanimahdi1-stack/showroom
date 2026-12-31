@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>ملاحظات الشوروم</title>
 <meta name="robots" content="noindex">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#0a5c36">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#0a5c36">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
 <style>
@@ -63,8 +63,8 @@ fieldset{border:0;padding:0;margin:0}legend,.lab{font-weight:600;margin-bottom:7
 @media(max-width:760px){#f{grid-template-columns:minmax(0,1fr)}.shot{min-height:260px}}
 </style>
 <style>.gate{max-width:440px;margin:auto;padding-block:40px 60px;display:grid;gap:18px}.gate button{background:var(--green);color:#fff;min-height:54px}.hint{color:var(--soft);font-size:14px}.set{display:grid;gap:14px;max-width:440px;margin-top:20px}</style>
-<div class="wrap"><form id="login" class="gate" hidden><h2>ادخل الرمز</h2><label><span class="lab">الرمز اللي انطتك إياه الإدارة</span><input id="code" type="password" autocomplete="current-password"></label><p id="lerr" class="err" role="alert" hidden></p><button>دخول</button></form>
-<form id="setup" class="gate" hidden><h2>أول تشغيل: اختار الرموز</h2><label><span class="lab">رمز المدير</span><input id="sa" type="password" autocomplete="new-password"><span class="hint">8 حروف أو أرقام على الأقل. بيه تشوف كل الملاحظات وترد عليها.</span></label><label><span class="lab">رمز الموظفين</span><input id="ss" autocomplete="off"><span class="hint">6 على الأقل. تنطيه للموظفين حتى يدزون الملاحظات.</span></label><p id="serr" class="err" role="alert" hidden></p><button>احفظ وابدي</button></form></div>
+<div class="wrap"><form id="login" class="gate" hidden><h2>ادخل الرمز</h2><label><span class="lab">الرمز اللي انطتك إياه الإدارة</span><input id="code" type="password" inputmode="numeric" autocomplete="current-password"></label><p id="lerr" class="err" role="alert" hidden></p><button>دخول</button></form>
+<form id="setup" class="gate" hidden><h2>أول تشغيل: اختار رمز المدير</h2><label><span class="lab">رمز المدير</span><input id="sa" type="password" inputmode="numeric" autocomplete="new-password"><span class="hint">4 أرقام أو أكثر. لا تختار 1234 أو سنة ميلادك.</span></label><p id="serr" class="err" role="alert" hidden></p><button>احفظ وابدي</button></form></div>
 <main id="app" hidden>
 <style>
 #dash{padding-block:24px 60px;display:grid;gap:34px}
@@ -146,9 +146,10 @@ summary{min-height:44px;cursor:pointer;font-weight:600}
 </style>
 <section id="v-set" class="wrap" hidden><div id="mng"><h2>الأقسام</h2><form id="mf"><input id="mname" maxlength="40" placeholder="اسم القسم الجديد" aria-label="اسم القسم الجديد"><button class="main">أضف</button></form><div class="chips" id="mlist"></div>
 <h2 style="margin-top:30px">الموظفين وأقسامهم</h2><div id="slist"></div><form id="sf"><input id="sname" maxlength="60" placeholder="اسم الموظف" aria-label="اسم الموظف"><input id="sdept" maxlength="60" list="dl" placeholder="القسم" aria-label="قسم الموظف"><datalist id="dl"></datalist><button class="main">احفظ</button></form>
-<h2 style="margin-top:30px">الرموز</h2><form id="cs"><input id="ncs" autocomplete="off" placeholder="رمز موظفين جديد" aria-label="رمز موظفين جديد"><button class="ghost">بدّل</button></form>
-<form id="ca"><input id="nca" type="password" autocomplete="new-password" placeholder="رمز مدير جديد" aria-label="رمز مدير جديد"><button class="ghost">بدّل</button></form>
-<p class="hint">من تبدل رمز الموظفين، الكل يطلع ويحتاج يدخل الرمز الجديد.</p></div></section>
+<h2 style="margin-top:30px">رابط الموظفين</h2><p class="hint">دز هذا الرابط للموظفين. يدخلون بيه بدون رمز.</p><p id="slink" dir="ltr" style="overflow-wrap:anywhere;text-align:right;margin:8px 0"></p>
+<button type="button" class="main" id="copy">انسخ الرابط</button> <button type="button" class="ghost" id="newlink">سوي رابط جديد</button>
+<p class="hint">إذا واحد ترك الشغل، سوي رابط جديد ودزه للباقين. الرابط القديم يتوقف.</p>
+<h2 style="margin-top:30px">رمز المدير</h2><form id="ca"><input id="nca" type="password" inputmode="numeric" autocomplete="new-password" placeholder="رمز جديد، 4 أرقام أو أكثر" aria-label="رمز مدير جديد"><button class="ghost">بدّل</button></form></div></section>
 <section id="deny" class="wrap" hidden><h2 id="dnT">جاري التحقق…</h2><p id="dnP"></p><a class="main" id="dnA" href="#new" hidden>افتح صفحة الموظفين</a></section>
 <section id="v-notes" class="wrap" hidden>
 <div id="depts"></div>
@@ -197,7 +198,7 @@ const depts=()=>[...new Set([...staff.map(x=>x.dept),...extra.map(d=>d.name),...
 const picked=n=>document.querySelector(`input[name=${n}]:checked`)?.value||'';
 const show=(e,t)=>{e.textContent=t||'';e.hidden=!t};
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
-const ERR={weak:'الرمز قصير أو نفس الرمز الثاني. المدير 8 على الأقل والموظفين 6.',wait:'محاولات هواي. انتظر ربع ساعة وجرب.',code:'الرمز غلط.',key:'رابط التشغيل الأول غير صحيح. افتح الرابط الكامل اللي وصلك.',photo:'الصورة ما مقبولة. جرب غيرها.',big:'الصورة كبيرة هواي.',done:'التطبيق مضبوط من قبل. افتح الرابط العادي للوحة.',none:'ما لكيناها، يمكن انحذفت.'};
+const ERR={weak:'الرمز قصير. 4 أرقام على الأقل.',wait:'محاولات غلط هواي. انتظر ربع ساعة وجرب.',link:'هذا الرابط قديم أو ناقص. اطلب الرابط الجديد من المدير.',code:'الرمز غلط.',key:'رابط التشغيل الأول غير صحيح. افتح الرابط الكامل اللي وصلك.',photo:'الصورة ما مقبولة. جرب غيرها.',big:'الصورة كبيرة هواي.',done:'التطبيق مضبوط من قبل. افتح الرابط العادي للوحة.',none:'ما لكيناها، يمكن انحذفت.'};
 const errText=e=>ERR[e?.code]||'ما انحفظت. شيّك الإنترنت وجرب مرة ثانية.';
 // كل صفحة إلها دخولها، حتى إذا انفتحت الاثنين بنفس الجهاز
 const TK='sr_token_'+PAGE;let tokenMem=store.get(TK)||'';const setToken=t=>{tokenMem=t;store.set(TK,t)};
@@ -209,7 +210,7 @@ async function api(act,body){
   if(j.error==='login')gate('login');
   if(!r.ok||j.error)throw{code:j.error||'server'};if(j.token)setToken(j.token);return j;
 }
-const gate=g=>{$('login').hidden=g!=='login';$('setup').hidden=g!=='setup';$('app').hidden=$('nav').hidden=g!=='app'};
+const gate=g=>{$('login').hidden=g!=='login'||PAGE==='staff';$('setup').hidden=g!=='setup';$('app').hidden=$('nav').hidden=g!=='app'};
 let tt;const toast=t=>{show($('toast'),t);clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3500)};
 function chips(box,name,opts,sel,on){
   box.replaceChildren(...opts.map(([v,t],i)=>{const l=make('label'),r=make('input');r.type='radio';r.name=name;r.value=v;r.id=name+i;r.checked=v===sel;if(on)r.onchange=()=>on(v);l.append(r,make('span','',t));return l}));
@@ -404,20 +405,25 @@ $('ddel').onclick=async()=>{
 
 // الاتصال
 function merge(){notes=all.filter(d=>admin||d.mine).map(d=>({id:d.id,s:JSON.stringify(d)+admin,d}));drawDepts();draw()}
-async function load(){
+// الموظف يدخل بالمفتاح الموجود بالرابط، بدون ما يكتب شي
+const LINK=new URLSearchParams(location.search).get('k')||store.get('sr_link')||'';let joining=null;
+const join=()=>joining??=api('login',{page:'staff',code:LINK,device}).then(()=>{store.set('sr_link',LINK);rev=0}).finally(()=>joining=null);
+async function load(again){
   try{
     const j=await api('list'+(rev?'&rev='+rev:''));if(j.same){show($('sys'),'');return}if(j.setup){if(forced)return gate('setup');return show($('sys'),'التطبيق بعده ما مضبوط. المدير يفتح لوحته أول مرة ويختار الرموز.')}
     if(forced&&!j.admin)return gate('login');
     show($('sys'),'');
     if($('app').hidden)gate('app');
     rev=j.rev;loaded=true;all=j.notes;setRole(forced&&j.admin);
-    extra=j.depts;staff=j.staff;merge();drawStaff();
-  }catch(e){if(e?.code!=='login')show($('sys'),ERR[e?.code]||'ماكو اتصال بالسيرفر. راح نحاول مرة ثانية.')}
+    extra=j.depts;staff=j.staff;if(j.key)$('slink').textContent=new URL('../?k='+j.key,location.href.split(/[?#]/)[0]).href;merge();drawStaff();
+  }catch(e){if(e?.code==='login'&&PAGE==='staff'&&again!==1){try{await join()}catch(x){return show($('sys'),ERR[x?.code]||'ماكو اتصال بالسيرفر. راح نحاول مرة ثانية.')}return load(1)}if(e?.code!=='login')show($('sys'),ERR[e?.code]||'ماكو اتصال بالسيرفر. راح نحاول مرة ثانية.')}
 }
 const code=(form,err,act,get)=>$(form).onsubmit=async e=>{e.preventDefault();show($(err),'');try{await api(act,get());rev=0;$(form).reset();await load()}catch(x){show($(err),errText(x))}};
 code('login','lerr','login',()=>({code:$('code').value,page:PAGE,device}));
-code('setup','serr','setup',()=>({admin:$('sa').value,staff:$('ss').value,key:SETUP,device}));
-for(const [f,i,which] of [['cs','ncs','staff'],['ca','nca','admin']])$(f).onsubmit=async e=>{e.preventDefault();try{await api('codes',{which,code:$(i).value});$(f).reset();toast('تبدل الرمز')}catch(x){toast(errText(x))}};
+code('setup','serr','setup',()=>({admin:$('sa').value,key:SETUP,device}));
+$('ca').onsubmit=async e=>{e.preventDefault();try{await api('codes',{code:$('nca').value});$('ca').reset();toast('تبدل الرمز')}catch(x){toast(errText(x))}};
+$('copy').onclick=()=>navigator.clipboard.writeText($('slink').textContent).then(()=>toast('انسخ الرابط'),()=>toast('ما انسخ. انسخه بإيدك'));
+$('logout').parentNode.hidden=PAGE==='staff';let nlArm=0;$('newlink').onclick=async()=>{if(!nlArm){nlArm=1;$('newlink').textContent='متأكد؟ الرابط الحالي يتوقف';return}nlArm=0;$('newlink').textContent='سوي رابط جديد';try{await api('new-link',{});await load();toast('صار رابط جديد')}catch(x){toast(errText(x))}};
 $('logout').onclick=async()=>{try{await api('logout',{});setToken('');all=[];rev=0;loaded=false;location.hash='';setRole(false);merge();gate('login')}catch(x){toast(errText(x))}};
 setInterval(()=>{if(!document.hidden&&!$('app').hidden)load()},PAGE==='manager'?30000:60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
