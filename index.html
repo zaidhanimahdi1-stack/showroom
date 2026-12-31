@@ -181,17 +181,22 @@ header #hSay{margin:10px 0 0;opacity:1;font-weight:600}
 .s-new{background:#c4201d;color:#fff}.s-doing{background:var(--tag);color:#1c1700}.s-done{background:var(--green);color:#fff}
 #empty{text-align:center;padding:60px 16px;border:2px dashed var(--line);border-radius:14px}#empty p{color:var(--soft);margin:6px 0 16px}
 summary{min-height:44px;cursor:pointer;font-weight:600}
-#mng form{display:flex;gap:8px;max-width:440px;margin-top:10px}#mng form button{flex:none}#mlist{margin-top:10px}#mng #sf{flex-wrap:wrap}#sf input{flex:1 1 150px;width:auto}#slist div{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);max-width:640px}#slist span{color:var(--soft)}#slist b{display:block}#slist .a{display:flex;flex:none;flex-wrap:wrap;justify-content:flex-end}#slist .a button{padding-inline:11px}#mng .pin{margin:8px 0;width:100%}#codes{background:light-dark(#fff6cf,#2d2708);border-radius:12px;padding:16px;margin-top:14px;max-width:640px}#codes>div{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}#codes code{font-size:17px;font-weight:700}#codes .a{display:flex;gap:8px}#codes a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--green);color:#fff;text-decoration:none;font-weight:600}
+#mng form{display:flex;gap:8px;max-width:440px;margin-top:10px}#mng form button{flex:none}#mlist{margin-top:10px}#mng #sf{flex-wrap:wrap}#sf input{flex:1 1 150px;width:auto}#slist{max-width:760px}#slist form{display:grid;grid-template-columns:minmax(0,1fr) 160px auto 215px;gap:8px 10px;align-items:center;max-width:none;margin:0;border-bottom:1px solid var(--line);padding:12px 0}
+#slist b{display:block}#slist span{color:var(--soft);font-size:14px}
+#slist input{font-size:22px;font-weight:700;text-align:center;letter-spacing:2px;min-height:52px;direction:ltr;border-color:var(--green)}#slist input::placeholder{font-size:14px;font-weight:400;letter-spacing:0;direction:rtl}
+#slist a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--green);color:#fff;text-decoration:none;font-weight:600}
+#slist .x{padding-inline:10px}#slist .m{display:flex;gap:4px;align-items:center;justify-content:flex-end}
+@media(max-width:620px){#slist form{grid-template-columns:minmax(0,1fr) auto}#slist .nm{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}#slist .m{grid-column:1/-1;justify-content:flex-start}}
 </style>
-<section id="v-set" class="wrap" hidden><div id="mng"><h2>الأقسام</h2><form id="mf"><input id="mname" maxlength="40" placeholder="اسم القسم الجديد" aria-label="اسم القسم الجديد"><button class="main">أضف</button></form><div class="chips" id="mlist"></div>
-<h2 style="margin-top:30px">الموظفين ودخولهم</h2><p class="hint">كل موظف يختار رمزه أول مرة يدخل. وإذا تريد، حدد رمزه إنت. «تصفير» يمسح الرمز ويخليه يختار واحد جديد.</p><div id="slist"></div><form id="sf"><input id="sname" maxlength="60" placeholder="اسم الموظف" aria-label="اسم الموظف"><input id="sdept" maxlength="60" list="dl" placeholder="القسم" aria-label="قسم الموظف"><datalist id="dl"></datalist><button class="main">احفظ</button></form>
+<section id="v-set" class="wrap" hidden><div id="mng"><h2>رموز الموظفين</h2><p class="hint">الرمز ظاهر يم كل اسم. عدله واضغط احفظ. إذا مسحته وحفظت، الموظف يختار رمز جديد من يدخل.</p><div id="slist"></div><h3 style="margin:22px 0 0;font-size:17px">أضف موظف</h3><form id="sf"><input id="sname" maxlength="60" placeholder="اسم الموظف" aria-label="اسم الموظف"><input id="sdept" maxlength="60" list="dl" placeholder="القسم" aria-label="قسم الموظف"><datalist id="dl"></datalist><button class="main">احفظ</button></form>
 <p class="hint">حتى تبدل قسم موظف، اكتب نفس اسمه ويا القسم الجديد واحفظ.</p>
-<p style="margin-top:12px"><button type="button" class="ghost" id="zall">صفّر رموز الكل</button></p><div id="codes" hidden></div>
+<p style="margin-top:12px"><button type="button" class="ghost" id="zall">صفّر رموز الكل</button></p>
+<h2 style="margin-top:34px">الأقسام</h2><form id="mf"><input id="mname" maxlength="40" placeholder="اسم القسم الجديد" aria-label="اسم القسم الجديد"><button class="main">أضف</button></form><div class="chips" id="mlist"></div>
 <h2 style="margin-top:30px">وصف موظف الشهر</h2><p class="hint">يطلع للموظفين فوق الترتيب. اكتب شنو فائدة المسابقة والجائزة.</p><form id="abf" style="flex-direction:column;align-items:flex-start"><textarea id="abt" maxlength="1000" aria-label="وصف موظف الشهر" placeholder="مثلاً: أكثر موظف يجمع نجمات بالشهر يصير موظف الشهر وياخذ جائزة"></textarea><button class="main">احفظ الوصف</button></form>
 <h2 style="margin-top:30px">صفحة دليلك</h2><p class="hint">تطلع للموظفين بتبويب «دليلك». السطر اللي يبدي بـ # عنوان، وبـ - نقطة، وبـ ! جملة بارزة.</p><form id="gf" style="flex-direction:column;align-items:flex-start"><textarea id="gt" maxlength="5000" rows="12" aria-label="نص صفحة دليلك"></textarea><button class="main">احفظ الدليل</button></form>
 <h2 style="margin-top:30px">رابط الموظفين</h2><p class="hint">نفس الرابط للكل. دزه كامل، لأن بدون آخره ما تطلع الأسماء.</p><p id="slink" dir="ltr" style="overflow-wrap:anywhere;text-align:right;margin:8px 0"></p>
 <button type="button" class="main" id="copy">انسخ الرابط</button>
-<h2 style="margin-top:30px">رمز المدير</h2><form id="ca"><input id="nca" type="password" inputmode="numeric" autocomplete="new-password" placeholder="رمز جديد، 4 أرقام أو أكثر" aria-label="رمز مدير جديد"><button class="ghost">بدّل</button></form></div></section>
+<h2 style="margin-top:30px">رمز المدير</h2><form id="ca"><input id="nca" type="text" inputmode="numeric" autocomplete="new-password" placeholder="رمز جديد، 4 أرقام أو أكثر" aria-label="رمز مدير جديد"><button class="ghost">بدّل</button></form></div></section>
 <section id="deny" class="wrap" hidden><h2 id="dnT">جاري التحقق…</h2><p id="dnP"></p><a class="main" id="dnA" href="#new" hidden>افتح صفحة الموظفين</a></section>
 <section id="v-notes" class="wrap" hidden>
 <div id="asks" class="okbox" hidden><h2>زملاءك دزوا عن قسمك</h2><p>إذا وافقت إنت ووافق المدير، كل واحد منكم ياخذ نص نجمة زيادة.</p><div id="askL"></div></div>
@@ -266,7 +271,7 @@ function choose(n){
   who=n;$('pick').hidden=!!n;$('login').hidden=!n;show($('lerr'),'');$('login').reset();if(!n)return;
   $('lu').hidden=true;$('lback').hidden=false;$('lw').hidden=false;$('lw').replaceChildren(make('b','',n.name),make('span','',n.dept));
   $('lh').textContent=n.has?'هلا بيك':'أول دخول: اختار رمزك';$('lc').textContent=n.has?'رمزك':'رمز جديد، 4 أرقام أو أكثر';$('l2').hidden=n.has;$('lb').textContent=n.has?'دخول':'ثبت الرمز وادخل';
-  $('lhint').textContent=n.has?'نسيت رمزك؟ كول للمدير يصفّره.':'احفظ رمزك ولا تنطيه لأحد، لأن النجمات تنحسب باسمك.';$('code').autocomplete=n.has?'current-password':'new-password';$('code').focus();
+  $('lhint').textContent=n.has?'نسيت رمزك؟ كول للمدير يصفّره.':'احفظ رمزك ولا تنطيه لزملائك. المدير يكدر يشوفه، فلا تستخدم رمز البنك أو التلفون.';$('code').autocomplete=n.has?'current-password':'new-password';$('code').focus();
 }
 let tt;const toast=t=>{show($('toast'),t);clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3500)};
 function chips(box,name,opts,sel,on){
@@ -407,19 +412,20 @@ function draw(){
 }
 let siteUrl='';
 let zArm=0;$('zall').onclick=()=>{if(!zArm){zArm=1;$('zall').textContent='متأكد؟ كل الموظفين يطلعون ويختارون رموز جديدة';return}zArm=0;$('zall').textContent='صفّر رموز الكل';api('staff-code',{all:true}).then(()=>{toast('تصفرت كل الرموز');return load()}).catch(x=>toast(errText(x)))};
-function sendCode(x,v){
-  const box=$('codes'),e=make('div'),t=make('span'),a=make('span','a'),b=make('button','ghost','انسخ'),w=make('a','','واتساب'),k=make('code','',v);k.dir='ltr';
-  const msg=`هلا ${x.name}، هذا دخولك لتطبيق ملاحظات الشوروم:\n${siteUrl}\nاضغط على اسمك، ورمزك: ${v}\nلا تنطي رمزك لأحد.`;
-  t.append(make('b','',x.name),make('br'),k);b.type='button';b.onclick=()=>navigator.clipboard.writeText(msg).then(()=>toast('انسخت الرسالة'),()=>toast('ما انسخت. اكتبها بإيدك'));w.href='https://wa.me/?text='+encodeURIComponent(msg);w.target='_blank';w.rel='noopener noreferrer';a.append(b,w);e.append(t,a);
-  box.hidden=false;box.replaceChildren(make('b','','انحفظ الرمز. دزه للموظف:'),e);box.scrollIntoView({behavior:'smooth',block:'center'});
+function staffRow(x){
+  const f=make('form'),t=make('p','nm'),i=make('input'),o=make('button','main','احفظ'),m=make('span','m'),b=make('button','danger x','حذف الموظف');
+  t.append(make('b','',x.name),make('span','',x.dept));i.id='pin'+x.id;i.inputMode='numeric';i.maxLength=40;i.autocomplete='off';i.defaultValue=x.code||'';i.placeholder=x.has?'مخفي، اكتب جديد':'بعده ما اختار';i.setAttribute('aria-label','رمز '+x.name);
+  o.disabled=true;i.oninput=()=>{o.disabled=i.value.trim()===i.defaultValue&&!(x.has&&!x.code)};if(x.has&&!x.code)o.disabled=false;
+  f.onsubmit=async e=>{e.preventDefault();const v=i.value.trim();if(v&&v.length<4)return toast(ERR.weak);
+    if(!v&&x.has&&f.dataset.sure!=='1'){f.dataset.sure='1';o.textContent='متأكد؟ نمسحه';return}
+    o.disabled=true;try{await api('staff-code',{id:x.id,code:v});i.defaultValue=v;i.blur();rev=0;await load();toast(v?`صار رمز ${x.name}: ${v}`:`${x.name} يختار رمز جديد من يدخل`)}catch(q){toast(errText(q));o.disabled=false}};
+  if(x.code){const w=make('a','','دزه واتساب');w.href='https://wa.me/?text='+encodeURIComponent(`هلا ${x.name}، هذا دخولك لتطبيق ملاحظات الشوروم:\n${siteUrl}\nاضغط على اسمك، ورمزك: ${x.code}\nلا تنطي رمزك لأحد.`);w.target='_blank';w.rel='noopener noreferrer';m.append(w)}
+  let del=0;b.type='button';b.setAttribute('aria-label','حذف '+x.name);b.onclick=()=>{if(!del){del=1;b.textContent='متأكد من الحذف؟';return}api('staff-del',{id:x.id}).then(()=>{rev=0;return load()}).catch(q=>toast(errText(q)))};m.append(b);
+  f.append(t,i,o,m);return f;
 }
 function drawStaff(){
-  $('slist').replaceChildren(...staff.map(x=>{const w=make('div'),t=make('p'),a=make('span','a'),c=make('button','','حدد رمز'),z=make('button','','تصفير'),b=make('button','danger','حذف');
-    t.append(make('b','',x.name),make('span','',x.dept+' · '+(x.code?'عنده رمز':'بعده ما اختار رمز')));c.type=z.type=b.type='button';z.hidden=!x.code;
-    c.onclick=()=>{const f=make('form','pin'),i=make('input'),o=make('button','main','احفظ');i.inputMode='numeric';i.maxLength=40;i.placeholder='رمز '+x.name;i.setAttribute('aria-label','رمز جديد لـ '+x.name);f.append(i,o);w.replaceChildren(f);i.focus();
-      f.onsubmit=async e=>{e.preventDefault();const v=i.value.trim();if(v.length<4)return toast(ERR.weak);o.disabled=true;try{await api('staff-code',{id:x.id,code:v});await load();drawStaff();sendCode(x,v)}catch(q){toast(errText(q));o.disabled=false}}};
-    let arm=0,del=0;z.onclick=()=>{if(!arm){arm=1;z.textContent='متأكد؟';return}api('staff-code',{id:x.id,code:''}).then(()=>{toast('تصفّر رمز '+x.name);return load()}).catch(q=>toast(errText(q)))};
-    b.setAttribute('aria-label','حذف '+x.name);b.onclick=()=>{if(!del){del=1;b.textContent='متأكد؟';return}api('staff-del',{id:x.id}).then(load).catch(q=>toast(errText(q)))};a.append(c,z,b);w.append(t,a);return w}));
+  // ما نعيد رسم القائمة إذا المدير دا يكتب رمز
+  if(PAGE==='manager'&&![...$('slist').querySelectorAll('input')].some(i=>i.value!==i.defaultValue||i===document.activeElement))$('slist').replaceChildren(...staff.map(staffRow));
   $('dl').replaceChildren(...depts().map(d=>{const o=make('option');o.value=d;return o}));
   drawDepts();drawDash();
 }
