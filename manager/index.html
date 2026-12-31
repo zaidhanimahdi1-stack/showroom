@@ -26,7 +26,7 @@ button:disabled{opacity:.5;cursor:default}
 .chips span{display:flex;align-items:center;min-height:44px;padding:6px 16px;border:1.5px solid var(--line);border-radius:8px;background:var(--field)}
 .chips input:checked+span{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
 .msg{padding:12px 16px;border-radius:8px;background:light-dark(#fff3bd,#4a3e05);margin-top:16px}
-.err{color:var(--red);font-weight:600}
+.err{color:var(--red);font-weight:600}#perr{display:block;margin-top:6px}[aria-invalid=true]{border-color:var(--red)!important;border-width:2px!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -36,15 +36,15 @@ header{background:var(--green);color:#fff;padding-top:22px}
 header h1{font-size:clamp(30px,6vw,44px);line-height:1.15;font-weight:800}
 header p{opacity:.88;margin:4px 0 18px}
 nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}nav a{flex:none}
-nav a{color:#fff;text-decoration:none;padding:11px clamp(9px,2.6vw,20px);border-radius:10px 10px 0 0;font-weight:600;white-space:nowrap}@media(max-width:400px){nav{gap:0}nav a{font-size:14px;padding-inline:7px}}
+nav a{color:#fff;text-decoration:none;padding:11px clamp(9px,2.6vw,20px);border-radius:10px 10px 0 0;font-weight:600;white-space:nowrap}@media(max-width:480px){html:not(.mgr) nav{display:grid;grid-template-columns:repeat(4,auto);gap:0}html:not(.mgr) nav a{font-size:13px;padding:12px 2px;text-align:center}nav .bdg{min-width:20px;padding:0 4px;margin-inline-start:3px;font-size:12px}}
 nav a[aria-current]{background:var(--bg);color:var(--ink)}
 [hidden]{display:none!important}#badge,.bdg{display:inline-block;min-width:26px;text-align:center;background:var(--tag);color:#1c1700;border-radius:6px;padding:0 7px;margin-inline-start:6px;font-size:14px}
 </style>
 <header><div class="wrap">
-<h1 id="ttl">ملاحظات الشوروم</h1><p>الرابية الخضراء</p><div id="hero" hidden><div class="ht"><div><b id="meN"></b><span id="meD"></span></div><button type="button" id="out">خروج</button></div>
+<h1 id="ttl">ملاحظات الشوروم</h1><p class="co">الرابية الخضراء</p><div id="hero" hidden><div class="ht"><div><b id="meN"></b><span id="meD"></span></div><button type="button" id="out">خروج</button></div>
 <div class="hs"><svg id="hStar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg><b id="hNum">0</b><span id="hUnit"></span></div>
 <div id="slots" aria-hidden="true"></div><p id="hSay"></p></div>
-<nav id="nav" hidden><a href="#new" id="t-new">ملاحظة جديدة</a><a href="#notes" id="t-notes">ملاحظاتي<b id="nb" class="bdg" hidden></b></a><a href="#top" id="t-top">موظف الشهر</a><a href="#guide" id="t-guide">دليلك</a><a href="#manager" id="t-dash" hidden>الداشبورد</a><a href="#manager-notes" id="t-mnotes" hidden>الملاحظات<b id="badge" hidden></b></a><a href="#manager-settings" id="t-set" hidden>الإعدادات</a></nav>
+<nav id="nav" hidden><a href="#new" id="t-new">دز ملاحظة</a><a href="#notes" id="t-notes">ملاحظاتي<b id="nb" class="bdg" hidden></b></a><a href="#top" id="t-top">موظف الشهر</a><a href="#guide" id="t-guide">دليلك</a><a href="#manager" id="t-dash" hidden>الداشبورد</a><a href="#manager-notes" id="t-mnotes" hidden>الملاحظات<b id="badge" hidden></b></a><a href="#manager-settings" id="t-set" hidden>الإعدادات</a></nav>
 </div></header>
 <div class="wrap"><p class="msg" id="sys" role="status" hidden></p></div>
 
@@ -62,7 +62,7 @@ nav a[aria-current]{background:var(--bg);color:var(--ink)}
 fieldset{border:0;padding:0;margin:0}legend,.lab{font-weight:600;margin-bottom:7px;padding:0;display:block}
 #sug button{border:1.5px solid var(--green);background:var(--field);margin-top:8px}
 #send{min-height:56px;font-size:18px;background:var(--green);color:#fff}
-@media(max-width:760px){#f{grid-template-columns:minmax(0,1fr)}.shot{min-height:260px}}
+@media(max-width:760px){#f{grid-template-columns:minmax(0,1fr)}.shot{min-height:0;padding:16px;gap:10px}.shot svg{width:60px}#f{padding-top:18px}}
 </style>
 <style>#pick{padding-block:28px 60px;max-width:760px;margin:auto}#pick h2{font-size:28px}#names{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin:18px 0 22px}#names button{text-align:start;border:1.5px solid var(--line);background:var(--field);padding:12px 16px;min-height:64px}#names b{display:block;font-size:17px}#names span{color:var(--soft);font-size:14px}#lw b{display:block;font-size:20px}.gate #lback{background:none;color:inherit;border:1.5px solid var(--line);min-height:46px}
 .gate{max-width:440px;margin:auto;padding-block:40px 60px;display:grid;gap:18px}.gate button{background:var(--green);color:#fff;min-height:54px}.hint{color:var(--soft);font-size:14px}.set{display:grid;gap:14px;max-width:440px;margin-top:20px}</style>
@@ -82,7 +82,7 @@ fieldset{border:0;padding:0;margin:0}legend,.lab{font-weight:600;margin-bottom:7
 button.rw:hover{background:light-dark(#f1f8f3,#0f2719)}
 .rw small{color:var(--soft);font-size:14px}.rw .n{font-weight:800;font-size:18px;white-space:nowrap}
 .tr{grid-column:1/-1;display:flex;gap:2px;height:10px;margin-top:4px}.tr i{display:block;border-radius:3px;background:light-dark(#0a5c36,#3fae76)}.tr .o{background:light-dark(#e0a800,#ffd421)}
-.star{color:light-dark(#a87400,#ffd421)}.first{background:var(--tag);color:#1c1700;border-radius:6px;padding:1px 8px;font-size:13px;margin-inline-start:8px;font-weight:600}
+.star{color:light-dark(#8a5f00,#ffd421)}.first{background:var(--tag);color:#1c1700;border-radius:6px;padding:1px 8px;font-size:13px;margin-inline-start:8px;font-weight:600}
 .key{display:flex;gap:16px;color:var(--soft);font-size:14px;margin-bottom:4px}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;background:light-dark(#0a5c36,#3fae76)}.key .o::before{background:light-dark(#e0a800,#ffd421)}
 .okbox{margin-bottom:24px}#wrapOk,.okbox{background:light-dark(#fff6cf,#2d2708);border-radius:14px;padding:18px}
 .ok{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.ok:first-child{border:0}
@@ -99,6 +99,9 @@ button.rw:hover{background:light-dark(#f1f8f3,#0f2719)}
 #out{border:1.5px solid #1c170066;padding:3px 14px;font-size:14px;flex:none}
 #hero .hs{display:flex;align-items:center;gap:10px;margin:8px 0 10px}#hStar{width:62px;flex:none;fill:#1c1700}
 #hNum{font-size:62px;line-height:1;font-weight:800}#hUnit{font-weight:600;line-height:1.35}
+#hero.mini{display:flex;align-items:center;gap:10px;padding:8px 12px;margin-bottom:12px;border-radius:12px}#hero.mini .ht{display:contents}#hero.mini .ht>div{flex:1;order:0}#hero.mini .hs{order:1;margin:0;gap:5px}#hero.mini #out{order:2}
+#hero.mini #meN{font-size:16px}#hero.mini #meD,#hero.mini #hUnit,#hero.mini #slots,#hero.mini #hSay{display:none}#hero.mini #hStar{width:26px}#hero.mini #hNum{font-size:26px}
+.in header{padding-top:12px}.in header h1{font-size:22px;line-height:1.4;margin-bottom:10px}.in header .co{display:none}
 #slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:330px}#slots svg{width:100%;display:block}
 header #hSay{margin:10px 0 0;opacity:1;font-weight:600}
 .pop #hStar{animation:pop .9s 2 cubic-bezier(.3,1.6,.5,1)}@keyframes pop{0%{transform:scale(1) rotate(0)}45%{transform:scale(1.35) rotate(20deg)}100%{transform:none}}
@@ -125,7 +128,7 @@ header #hSay{margin:10px 0 0;opacity:1;font-weight:600}
 #pod .bk{border-radius:12px 12px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:var(--green)}
 #pod .bk b{font-size:44px;line-height:1.1;font-weight:800}
 #pod .p1 .bk{height:190px;background:var(--tag);color:#1c1700}#pod .p1 .bk b{font-size:64px}#pod .p1 .who{font-size:19px}
-#pod .p2 .bk{height:135px}#pod .p3 .bk{height:100px;background:light-dark(#4d8a69,#2a6b49)}
+#pod .p2 .bk{height:135px}#pod .p3 .bk{height:100px;background:light-dark(#3f7759,#2a6b49)}
 #pod .none{color:var(--soft);font-weight:400}
 #lad>div{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 12px;border-bottom:1px solid var(--line)}
 #lad .r{font-weight:800;font-size:20px;text-align:center}#lad small{display:block;color:var(--soft);font-size:14px}#lad .n{font-weight:800;font-size:18px;white-space:nowrap}
@@ -155,7 +158,7 @@ header #hSay{margin:10px 0 0;opacity:1;font-weight:600}
 <fieldset id="fdw" hidden><legend>أي قسم؟</legend><div class="chips" id="fd"></div><p class="half">ملاحظة عن غير قسمك بيها نص نجمة. وإذا وافق عليها مسؤول ذاك القسم، تاخذ نص زيادة وهو ياخذ نص.</p></fieldset>
 <fieldset><legend>نوع المشكلة</legend><div class="chips" id="fk"></div></fieldset>
 <label><span class="lab">اسم المنتج أو الكود (اختياري)</span><input id="product" maxlength="120" autocomplete="off"></label>
-<label><span class="lab">شنو المشكلة؟</span><textarea id="problem" maxlength="1500" placeholder="مثلاً: السعر على الرف غير السعر بالسيستم"></textarea></label>
+<label><span class="lab">شنو المشكلة؟</span><textarea id="problem" aria-describedby="perr" maxlength="1500" placeholder="مثلاً: السعر على الرف غير السعر بالسيستم"></textarea><span id="perr" class="err" role="alert" hidden></span></label>
 <label><span class="lab">شنو الحل برأيك؟ (اختياري)</span><textarea id="fix" maxlength="1500" placeholder="مثلاً: نبدل التكت بالسعر الجديد"></textarea></label>
 <p id="ferr" class="err" role="alert" hidden></p>
 <button id="send">دز الملاحظة</button>
@@ -165,10 +168,7 @@ header #hSay{margin:10px 0 0;opacity:1;font-weight:600}
 
 <style>
 #v-notes{padding-block:24px 60px}
-#depts{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin-bottom:18px}
-#depts button{display:flex;justify-content:space-between;align-items:center;gap:8px;background:light-dark(#e3f0e7,#123021);text-align:start;padding:10px 14px}
-#depts b{font-size:24px;line-height:1.2}
-#depts [aria-pressed=true]{background:var(--green);color:#fff}
+#depts{flex:1 1 220px;width:auto}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px}.bar input[type=search]{flex:1 1 220px;width:auto}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
 .card{display:flex;flex-direction:column;padding:0;text-align:start;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--field);width:100%}
@@ -180,28 +180,26 @@ header #hSay{margin:10px 0 0;opacity:1;font-weight:600}
 .st{padding:1px 10px;border-radius:6px;font-size:14px;white-space:nowrap}
 .s-new{background:#c4201d;color:#fff}.s-doing{background:var(--tag);color:#1c1700}.s-done{background:var(--green);color:#fff}
 #empty{text-align:center;padding:60px 16px;border:2px dashed var(--line);border-radius:14px}#empty p{color:var(--soft);margin:6px 0 16px}
-summary{min-height:44px;cursor:pointer;font-weight:600}
-#mng form{display:flex;gap:8px;max-width:440px;margin-top:10px}#mng form button{flex:none}#mlist{margin-top:10px}#mng #sf{flex-wrap:wrap}#sf input{flex:1 1 150px;width:auto}#slist{max-width:760px}#slist form{display:grid;grid-template-columns:minmax(0,1fr) 160px auto 215px;gap:8px 10px;align-items:center;max-width:none;margin:0;border-bottom:1px solid var(--line);padding:12px 0}
+#mng details{border-bottom:1px solid var(--line)}#mng details[open]{padding-bottom:20px}#mng summary{display:flex;align-items:center;justify-content:space-between;min-height:58px;cursor:pointer;font-weight:600;font-size:19px;list-style:none}#mng summary::-webkit-details-marker{display:none}#mng summary::after{content:'';width:10px;height:10px;margin-inline-end:6px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}#mng details[open]>summary::after{transform:rotate(-135deg)}
+#mng form{display:flex;gap:8px;max-width:440px;margin-top:10px}#mng form button{flex:none}#mlist{margin-top:10px}#mng #sf{flex-wrap:wrap}#sf input{flex:1 1 150px;width:auto}#slist{max-width:760px}#slist form{display:grid;grid-template-columns:minmax(0,1fr) 160px auto 90px;gap:8px 10px;align-items:center;max-width:none;margin:0;border-bottom:1px solid var(--line);padding:12px 0}
 #slist b{display:block}#slist span{color:var(--soft);font-size:14px}
 #slist input{font-size:22px;font-weight:700;text-align:center;letter-spacing:2px;min-height:52px;direction:ltr;border-color:var(--green)}#slist input::placeholder{font-size:14px;font-weight:400;letter-spacing:0;direction:rtl}
 #slist a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--green);color:#fff;text-decoration:none;font-weight:600}
-#slist .x{padding-inline:10px}#slist .m{display:flex;gap:4px;align-items:center;justify-content:flex-end}
-@media(max-width:620px){#slist form{grid-template-columns:minmax(0,1fr) auto}#slist .nm{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}#slist .m{grid-column:1/-1;justify-content:flex-start}}
+#slist .nm{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}#slist .nm b,#slist .nm span{grid-column:1}#slist .x{padding-inline:12px;grid-column:2;grid-row:1/3}#slist a{justify-content:center;width:100%}
+@media(max-width:620px){#slist form{grid-template-columns:minmax(0,1fr) auto auto;gap:6px 8px;padding:8px 0 14px}#slist .nm{grid-column:1/-1}#slist a{padding:0 10px}#slist form .main{padding-inline:14px}}
 </style>
-<section id="v-set" class="wrap" hidden><div id="mng"><h2>رموز الموظفين</h2><p class="hint">الرمز ظاهر يم كل اسم. عدله واضغط احفظ. إذا مسحته وحفظت، الموظف يختار رمز جديد من يدخل.</p><div id="slist"></div><h3 style="margin:22px 0 0;font-size:17px">أضف موظف</h3><form id="sf"><input id="sname" maxlength="60" placeholder="اسم الموظف" aria-label="اسم الموظف"><input id="sdept" maxlength="60" list="dl" placeholder="القسم" aria-label="قسم الموظف"><datalist id="dl"></datalist><button class="main">احفظ</button></form>
+<section id="v-set" class="wrap" hidden><div id="mng"><details open><summary>رموز الموظفين</summary><p class="hint">الرمز ظاهر يم كل اسم. عدله واضغط احفظ. إذا مسحته وحفظت، الموظف يختار رمز جديد من يدخل.</p><div id="slist"></div><p style="margin-top:12px"><button type="button" class="ghost" id="zall">صفّر رموز الكل</button></p></details><details><summary>أضف موظف أو بدّل قسمه</summary><form id="sf"><input id="sname" maxlength="60" placeholder="اسم الموظف" aria-label="اسم الموظف"><input id="sdept" maxlength="60" list="dl" placeholder="القسم" aria-label="قسم الموظف"><datalist id="dl"></datalist><button class="main">احفظ</button></form>
 <p class="hint">حتى تبدل قسم موظف، اكتب نفس اسمه ويا القسم الجديد واحفظ.</p>
-<p style="margin-top:12px"><button type="button" class="ghost" id="zall">صفّر رموز الكل</button></p>
-<h2 style="margin-top:34px">الأقسام</h2><form id="mf"><input id="mname" maxlength="40" placeholder="اسم القسم الجديد" aria-label="اسم القسم الجديد"><button class="main">أضف</button></form><div class="chips" id="mlist"></div>
-<h2 style="margin-top:30px">وصف موظف الشهر</h2><p class="hint">يطلع للموظفين فوق الترتيب. اكتب شنو فائدة المسابقة والجائزة.</p><form id="abf" style="flex-direction:column;align-items:flex-start"><textarea id="abt" maxlength="1000" aria-label="وصف موظف الشهر" placeholder="مثلاً: أكثر موظف يجمع نجمات بالشهر يصير موظف الشهر وياخذ جائزة"></textarea><button class="main">احفظ الوصف</button></form>
-<h2 style="margin-top:30px">صفحة دليلك</h2><p class="hint">تطلع للموظفين بتبويب «دليلك». السطر اللي يبدي بـ # عنوان، وبـ - نقطة، وبـ ! جملة بارزة.</p><form id="gf" style="flex-direction:column;align-items:flex-start"><textarea id="gt" maxlength="5000" rows="12" aria-label="نص صفحة دليلك"></textarea><button class="main">احفظ الدليل</button></form>
-<h2 style="margin-top:30px">رابط الموظفين</h2><p class="hint">نفس الرابط للكل. دزه كامل، لأن بدون آخره ما تطلع الأسماء.</p><p id="slink" dir="ltr" style="overflow-wrap:anywhere;text-align:right;margin:8px 0"></p>
+</details><details><summary>الأقسام</summary><form id="mf"><input id="mname" maxlength="40" placeholder="اسم القسم الجديد" aria-label="اسم القسم الجديد"><button class="main">أضف</button></form><div class="chips" id="mlist"></div>
+</details><details><summary>وصف موظف الشهر</summary><p class="hint">يطلع للموظفين فوق الترتيب. اكتب شنو فائدة المسابقة والجائزة.</p><form id="abf" style="flex-direction:column;align-items:flex-start"><textarea id="abt" maxlength="1000" aria-label="وصف موظف الشهر" placeholder="مثلاً: أكثر موظف يجمع نجمات بالشهر يصير موظف الشهر وياخذ جائزة"></textarea><button class="main">احفظ الوصف</button></form>
+</details><details><summary>صفحة دليلك</summary><p class="hint">تطلع للموظفين بتبويب «دليلك». السطر اللي يبدي بـ # عنوان، وبـ - نقطة، وبـ ! جملة بارزة.</p><form id="gf" style="flex-direction:column;align-items:flex-start"><textarea id="gt" maxlength="5000" rows="12" aria-label="نص صفحة دليلك"></textarea><button class="main">احفظ الدليل</button></form>
+</details><details><summary>رابط الموظفين</summary><p class="hint">نفس الرابط للكل. دزه كامل، لأن بدون آخره ما تطلع الأسماء.</p><p id="slink" dir="ltr" style="overflow-wrap:anywhere;text-align:right;margin:8px 0"></p>
 <button type="button" class="main" id="copy">انسخ الرابط</button>
-<h2 style="margin-top:30px">رمز المدير</h2><form id="ca"><input id="nca" type="text" inputmode="numeric" autocomplete="new-password" placeholder="رمز جديد، 4 أرقام أو أكثر" aria-label="رمز مدير جديد"><button class="ghost">بدّل</button></form></div></section>
+</details><details><summary>رمز المدير</summary><form id="ca"><input id="nca" type="text" inputmode="numeric" autocomplete="new-password" placeholder="رمز جديد، 4 أرقام أو أكثر" aria-label="رمز مدير جديد"><button class="ghost">بدّل</button></form></details></div></section>
 <section id="deny" class="wrap" hidden><h2 id="dnT">جاري التحقق…</h2><p id="dnP"></p><a class="main" id="dnA" href="#new" hidden>افتح صفحة الموظفين</a></section>
 <section id="v-notes" class="wrap" hidden>
 <div id="asks" class="okbox" hidden><h2>زملاءك دزوا عن قسمك</h2><p>إذا وافقت إنت ووافق المدير، كل واحد منكم ياخذ نص نجمة زيادة.</p><div id="askL"></div></div>
-<div id="depts"></div>
-<div class="bar"><div class="chips" id="sts"></div><input type="search" id="q" placeholder="دور بالمنتج أو المشكلة أو الاسم" aria-label="بحث"></div>
+<div class="bar"><select id="depts" aria-label="القسم" hidden></select><div class="chips" id="sts"></div><input type="search" id="q" placeholder="دور بالمنتج أو المشكلة أو الاسم" aria-label="بحث"></div>
 <div id="list"></div>
 <div id="empty"><h2 id="eT">جاري التحميل…</h2><p id="eP"></p><button class="main" id="eB" hidden>أضف ملاحظة</button></div>
 
@@ -216,7 +214,9 @@ dialog::backdrop{background:#03110acc}
 #dimg{width:100%;max-height:52vh;object-fit:contain;background:#03110a;display:block}
 #df{padding:18px;display:grid;gap:16px}#df .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
 #dmeta{color:var(--soft);font-size:14px}
-#toast{position:fixed;inset-inline:16px;bottom:20px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:8px;font-weight:600}
+#cf{width:min(420px,calc(100vw - 32px))}#cfF{padding:20px;display:grid;gap:14px}#cfF .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}#cfY{background:#c4201d;color:#fff;font-weight:600}
+#undo{min-height:44px;margin:-8px 0;margin-inline-start:10px;padding:0 10px;text-decoration:underline;font-weight:800}
+#toast{position:fixed;z-index:9;inset-inline:16px;bottom:20px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:8px;font-weight:600}
 </style>
 <dialog id="dlg" aria-labelledby="dt"><img id="dimg" alt="صورة الملاحظة">
 <form id="df">
@@ -229,7 +229,8 @@ dialog::backdrop{background:#03110acc}
 <p id="derr" class="err" role="alert" hidden></p>
 <div class="row"><div><button class="main" id="dsave">احفظ</button> <button type="button" class="ghost" id="dclose">إغلاق</button></div><button type="button" class="danger" id="ddel">حذف</button></div>
 </form></dialog>
-<div id="toast" role="status" hidden></div>
+<dialog id="cf" aria-labelledby="cfT"><form id="cfF"><h2 id="cfT"></h2><p id="cfP"></p><label id="cfL" hidden><span class="lab">ليش؟ (اختياري، يطلع للموظف)</span><textarea id="cfR" maxlength="1500" placeholder="مثلاً: السعر متبدل من قبل"></textarea></label><div class="row"><button type="button" class="ghost" id="cfN">إلغاء</button><button id="cfY"></button></div></form></dialog>
+<div id="toast" role="status" hidden><span id="toastT"></span><button type="button" id="undo" hidden>تراجع</button></div>
 
 <script>
 {
@@ -239,7 +240,7 @@ const $=i=>document.getElementById(i);
 const KINDS=['السعر','نقص بضاعة','تالف','ترتيب العرض','غير ذلك'];
 const ST={new:'جديدة',doing:'قيد الحل',done:'انحلت'};
 let admin=false,owner=false,known=false,forced=PAGE==='manager',started=false,rev=0,all=[],notes=[],extra=[],staff=[],dSel='',me=null,asks=[],loaded=false;
-let photo=null,upId=null,busy=false,cur=null,fDept='',fSt='open',delArm=0;
+let photo=null,upId=null,busy=false,cur=null,fDept='',fSt=PAGE==='manager'?'open':'all';
 const els=new Map();
 const make=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const depts=()=>[...new Set([...staff.map(x=>x.dept),...extra.map(d=>d.name),...notes.map(n=>n.d.dept)])].filter(Boolean);
@@ -257,7 +258,7 @@ async function api(act,body){
   if(j.error==='login')gate('login');
   if(!r.ok||j.error)throw{code:j.error||'server'};if(j.token)setToken(j.token);return j;
 }
-const gate=g=>{if(g!=='login')$('pick').hidden=true;if(g!=='app'&&PAGE==='manager')show($('sys'),'');$('login').hidden=g!=='login';$('hero').hidden=PAGE!=='staff'||g!=='app';if(g==='login'){show($('sys'),'');if(PAGE==='staff')askWho()}$('setup').hidden=g!=='setup';$('app').hidden=$('nav').hidden=g!=='app'};
+const gate=g=>{if(g!=='login')$('pick').hidden=true;if(g!=='app'&&PAGE==='manager')show($('sys'),'');$('login').hidden=g!=='login';$('hero').hidden=PAGE!=='staff'||g!=='app';if(g==='login'){show($('sys'),'');if(PAGE==='staff')askWho()}$('setup').hidden=g!=='setup';$('app').hidden=$('nav').hidden=g!=='app';document.documentElement.classList.toggle('in',g==='app')};
 // دخول الموظف: يختار اسمه من القائمة، وأول مرة يثبت رمزه
 const KEY=new URLSearchParams(location.search).get('k')||store.get('sr_key')||'';let who=null,names=null;
 if(PAGE==='staff'&&KEY)store.set('sr_key',KEY);
@@ -273,7 +274,12 @@ function choose(n){
   $('lh').textContent=n.has?'هلا بيك':'أول دخول: اختار رمزك';$('lc').textContent=n.has?'رمزك':'رمز جديد، 4 أرقام أو أكثر';$('l2').hidden=n.has;$('lb').textContent=n.has?'دخول':'ثبت الرمز وادخل';
   $('lhint').textContent=n.has?'نسيت رمزك؟ كول للمدير يصفّره.':'احفظ رمزك ولا تنطيه لزملائك. المدير يكدر يشوفه، فلا تستخدم رمز البنك أو التلفون.';$('code').autocomplete=n.has?'current-password':'new-password';$('code').focus();
 }
-let tt;const toast=t=>{show($('toast'),t);clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3500)};
+let tt;const toast=(t,undo)=>{$('toastT').textContent=t;$('toast').hidden=false;$('undo').hidden=!undo;$('undo').onclick=()=>{$('toast').hidden=true;undo()};clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,undo?7000:3500)};
+// يرجع null إذا لغى، وإلا نص السبب
+function confirmBox(title,text,yes,reason){
+  $('cfT').textContent=title;show($('cfP'),text);$('cfY').textContent=yes;$('cfL').hidden=reason==null;$('cfR').value=reason||'';
+  return new Promise(ok=>{let r=null;$('cfF').onsubmit=e=>{e.preventDefault();r=$('cfR').value.trim();$('cf').close()};$('cfN').onclick=()=>$('cf').close();$('cf').onclose=()=>ok(r);$('cf').showModal();$('cfN').focus()});
+}
 function chips(box,name,opts,sel,on){
   box.replaceChildren(...opts.map(([v,t],i)=>{const l=make('label'),r=make('input');r.type='radio';r.name=name;r.value=v;r.id=name+i;r.checked=v===sel;if(on)r.onchange=()=>on(v);l.append(r,make('span','',t));return l}));
 }
@@ -334,10 +340,25 @@ function drawTop(){
   $('say').textContent=s;
 }
 function ownDept(){drawDepts(me?.dept||'');$('fdw').hidden=true;$('other').textContent='ملاحظة عن قسم ثاني';$('dNow').textContent=dSel}
+// المسودة تنحفظ بالجهاز لكل موظف لوحده، حتى ما تضيع إذا تحدثت الصفحة
+const draftKey=()=>'sr_draft_'+me.id;
+function saveDraft(){
+  if(PAGE!=='staff'||!me)return;const d={product:$('product').value,problem:$('problem').value,fix:$('fix').value,kind:picked('kind'),dept:$('fdw').hidden?'':dSel,photo:photo||''};
+  if(!Object.values(d).some(Boolean))return store.set(draftKey(),'');
+  try{localStorage.setItem(draftKey(),JSON.stringify(d))}catch{store.set(draftKey(),JSON.stringify({...d,photo:''}))}
+}
+function clearForm(){setPhoto(null);for(const i of['product','problem','fix'])$(i).value='';document.querySelectorAll('[name=kind]').forEach(r=>r.checked=false);show($('perr'),'');show($('ferr'),'');$('problem').removeAttribute('aria-invalid')}
+function loadDraft(){
+  let d=null;try{d=JSON.parse(store.get(draftKey())||'null')}catch{}
+  clearForm();if(!d)return;for(const i of['product','problem','fix'])$(i).value=d[i]||'';
+  document.querySelectorAll('[name=kind]').forEach(r=>r.checked=r.value===d.kind);if(d.photo)setPhoto(d.photo);
+  if(d.dept&&d.dept!==me.dept){drawDepts(d.dept);$('dNow').textContent=d.dept;$('fdw').hidden=false;$('other').textContent='رجعها لقسمي'}
+  toast('رجعنالك الملاحظة اللي ما كملتها');
+}
 let meKey='';
-function applyMe(){const k=me?me.name+'|'+me.dept:'';if(k!==meKey){meKey=k;ownDept()}}
+function applyMe(){const k=me?me.name+'|'+me.dept:'';if(k!==meKey){meKey=k;ownDept();if(me&&PAGE==='staff')loadDraft()}}
 drawDepts();chips($('fk'),'kind',pairs(KINDS),'');
-chips($('sts'),'fst',[['open','المفتوحة'],['new','جديدة'],['doing','قيد الحل'],['done','انحلت'],['all','الكل']],fSt,v=>{fSt=v;draw()});
+chips($('sts'),'fst',PAGE==='manager'?[['open','المفتوحة'],['new','جديدة'],['doing','قيد الحل'],['done','انحلت'],['all','الكل']]:[['all','الكل'],['open','المفتوحة'],['done','انحلت']],fSt,v=>{fSt=v;draw()});
 
 // صفحتين منفصلات: ‎#manager للمدير، وأي شي ثاني للموظف
 const VIEWS={new:['v-new','t-new'],notes:['v-notes','t-notes'],top:['v-top','t-top'],guide:['v-guide','t-guide'],manager:['dash','t-dash'],'manager-notes':['v-notes','t-mnotes'],'manager-settings':['v-set','t-set']};
@@ -346,7 +367,7 @@ function route(){
   const M=h.startsWith('manager'),was=admin;admin=M&&owner;const no=M&&!owner;
   for(const x of['v-guide','v-top','v-new','v-notes','dash','v-set'])$(x).hidden=no||x!==VIEWS[h][0];
   for(const [k,[,t]] of Object.entries(VIEWS)){$(t).hidden=no||k.startsWith('manager')!==M;k===h?$(t).setAttribute('aria-current','page'):$(t).removeAttribute('aria-current')}
-  $('deny').hidden=!no;$('dnA').hidden=!known;$('dnT').textContent=known?'هاي الصفحة للمدير بس':'جاري التحقق…';$('dnP').textContent=known?'حسابك ما عنده صلاحية على لوحة المدير.':'';
+  $('hero').classList.toggle('mini',h!=='top');$('deny').hidden=!no;$('dnA').hidden=!known;$('dnT').textContent=known?'هاي الصفحة للمدير بس':'جاري التحقق…';$('dnP').textContent=known?'حسابك ما عنده صلاحية على لوحة المدير.':'';
   document.documentElement.classList.toggle('mgr',M);$('ttl').textContent=M?'لوحة المدير':'ملاحظات الشوروم';
   $('depts').hidden=!admin;if(was!==admin){fDept='';$('q').value='';merge()}else if(known)drawDash();
 }
@@ -360,25 +381,25 @@ async function take(ev){
   try{const im=new Image();im.src=u;await im.decode();
     const s=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
     c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
-    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);setPhoto(c.toDataURL('image/jpeg',.8));
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);setPhoto(c.toDataURL('image/jpeg',.8));saveDraft();
   }catch{show($('ferr'),'ما كدرنا نفتح هاي الصورة. جرب صورة ثانية.')}
   finally{URL.revokeObjectURL(u)}
 }
-$('fcam').onchange=take;$('fgal').onchange=take;$('noimg').onclick=()=>setPhoto(null);
+$('fcam').onchange=take;$('fgal').onchange=take;$('noimg').onclick=()=>{setPhoto(null);saveDraft()};$('f').addEventListener('input',saveDraft);$('f').addEventListener('change',e=>{if(e.target.type!=='file')saveDraft()});
+$('problem').addEventListener('input',()=>{if($('problem').value.trim()){show($('perr'),'');$('problem').removeAttribute('aria-invalid')}});
 const toBlob=u=>{const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})};
 
 $('f').onsubmit=async e=>{
   e.preventDefault();if(busy)return;
   const d={dept:dSel,kind:picked('kind')||'غير ذلك',product:$('product').value.trim(),problem:$('problem').value.trim(),fix:$('fix').value.trim()};
   const miss=!d.dept?'اختار القسم.':!d.problem?'اكتب شنو المشكلة.':'';
-  if(miss)return show($('ferr'),miss);
+  if(miss){if(!d.dept){$('fdw').hidden=false;return show($('ferr'),miss)}show($('perr'),miss);$('problem').setAttribute('aria-invalid','true');$('problem').focus({preventScroll:true});$('problem').parentNode.scrollIntoView({block:'center'});return}
   show($('ferr'),'');busy=true;$('send').disabled=true;$('send').textContent='جاي ندزها…';
   try{
     if(photo&&!upId)upId=(await api('photo',toBlob(photo))).id;
     await api('add',{...d,photo:upId||''});load();
-    setPhoto(null);for(const i of['product','problem','fix'])$(i).value='';
-    document.querySelectorAll('[name=kind]').forEach(r=>r.checked=false);
-    toast(d.dept===me?.dept?'وصلت. تكسب نجمة من يوافق عليها المدير':'وصلت. تكسب نص نجمة من يوافق المدير، ونص زيادة إذا وافق مسؤول القسم');ownDept();scrollTo(0,0);
+    clearForm();
+    toast(d.dept===me?.dept?'وصلت. تكسب نجمة من يوافق عليها المدير':'وصلت. تكسب نص نجمة من يوافق المدير، ونص زيادة إذا وافق مسؤول القسم');ownDept();saveDraft();scrollTo(0,0);
   }catch(x){show($('ferr'),errText(x))}
   busy=false;$('send').disabled=false;$('send').textContent='دز الملاحظة';
 };
@@ -399,7 +420,7 @@ function draw(){
   drawDash();drawTop();drawHero();drawAsks();
   const openN=notes.filter(n=>n.d.status!=='done');
   $('badge').hidden=!openN.length;$('badge').textContent=openN.length;
-  $('depts').replaceChildren(...['',...depts()].map(d=>{const b=make('button');b.type='button';b.setAttribute('aria-pressed',d===fDept);b.append(make('span','',d||'كل الأقسام'),make('b','',openN.filter(n=>!d||n.d.dept===d).length));b.onclick=()=>{fDept=d;draw()};return b}));
+if(admin){const o=['',...depts()].map(d=>[d,(d||'كل الأقسام')+' ('+openN.filter(n=>!d||n.d.dept===d).length+' مفتوحة)']),k=JSON.stringify(o);if($('depts').dataset.k!==k){$('depts').dataset.k=k;$('depts').replaceChildren(...o.map(([v,t])=>{const e=make('option','',t);e.value=v;return e}))}$('depts').value=fDept}
   const q=$('q').value.trim().toLowerCase();
   const vis=notes.filter(({d})=>(!fDept||d.dept===fDept)&&(fSt==='all'||(fSt==='open'?d.status!=='done':d.status===fSt))&&(!q||[d.product,d.problem,d.fix,d.who,d.reply].join(' ').toLowerCase().includes(q)));
   const list=$('list');
@@ -408,19 +429,19 @@ function draw(){
   want.forEach((e,i)=>{if(list.children[i]!==e)list.insertBefore(e,list.children[i]||null)});
   $('empty').hidden=vis.length>0;
   if(loaded){$('eT').textContent=notes.length?'ماكو ملاحظات بهذا الاختيار':'بعد ماكو ملاحظات';$('eP').textContent=notes.length?'بدّل القسم أو الحالة.':'أول ملاحظة يدزها أي موظف راح تطلع هنا.';$('eB').hidden=!!notes.length}
-  $('mlist').replaceChildren(...extra.map(x=>{const b=make('button','ghost','حذف '+x.name);b.type='button';b.onclick=()=>api('dept-del',{id:x.id}).then(load).catch(z=>toast(errText(z)));return b}));
+  $('mlist').replaceChildren(...extra.map(x=>{const b=make('button','ghost','حذف '+x.name);b.type='button';b.onclick=async()=>{if(await confirmBox(`تحذف قسم ${x.name}؟`,'ملاحظاته القديمة تبقى.','احذف')===null)return;api('dept-del',{id:x.id}).then(load).catch(z=>toast(errText(z)))};return b}));
 }
 let siteUrl='';
-let zArm=0;$('zall').onclick=()=>{if(!zArm){zArm=1;$('zall').textContent='متأكد؟ كل الموظفين يطلعون ويختارون رموز جديدة';return}zArm=0;$('zall').textContent='صفّر رموز الكل';api('staff-code',{all:true}).then(()=>{toast('تصفرت كل الرموز');return load()}).catch(x=>toast(errText(x)))};
+$('zall').onclick=async()=>{if(await confirmBox('تصفّر رموز كل الموظفين؟','كلهم يطلعون من التطبيق، وكل واحد يختار رمز جديد من يدخل.','صفّر الكل')===null)return;api('staff-code',{all:true}).then(()=>{toast('تصفرت كل الرموز');return load()}).catch(x=>toast(errText(x)))};
 function staffRow(x){
-  const f=make('form'),t=make('p','nm'),i=make('input'),o=make('button','main','احفظ'),m=make('span','m'),b=make('button','danger x','حذف الموظف');
+  const f=make('form'),t=make('p','nm'),i=make('input'),o=make('button','main','احفظ'),m=make('span','m'),b=make('button','danger x','حذف');
   t.append(make('b','',x.name),make('span','',x.dept));i.id='pin'+x.id;i.inputMode='numeric';i.maxLength=40;i.autocomplete='off';i.defaultValue=x.code||'';i.placeholder=x.has?'مخفي، اكتب جديد':'بعده ما اختار';i.setAttribute('aria-label','رمز '+x.name);
   o.disabled=true;i.oninput=()=>{o.disabled=i.value.trim()===i.defaultValue&&!(x.has&&!x.code)};if(x.has&&!x.code)o.disabled=false;
   f.onsubmit=async e=>{e.preventDefault();const v=i.value.trim();if(v&&v.length<4)return toast(ERR.weak);
-    if(!v&&x.has&&f.dataset.sure!=='1'){f.dataset.sure='1';o.textContent='متأكد؟ نمسحه';return}
+    if(!v&&!x.has)return;if(!v&&await confirmBox(`تمسح رمز ${x.name}؟`,'يطلع من التطبيق ويختار رمز جديد من يدخل.','امسح الرمز')===null)return;
     o.disabled=true;try{await api('staff-code',{id:x.id,code:v});i.defaultValue=v;i.blur();rev=0;await load();toast(v?`صار رمز ${x.name}: ${v}`:`${x.name} يختار رمز جديد من يدخل`)}catch(q){toast(errText(q));o.disabled=false}};
-  if(x.code){const w=make('a','','دزه واتساب');w.href='https://wa.me/?text='+encodeURIComponent(`هلا ${x.name}، هذا دخولك لتطبيق ملاحظات الشوروم:\n${siteUrl}\nاضغط على اسمك، ورمزك: ${x.code}\nلا تنطي رمزك لأحد.`);w.target='_blank';w.rel='noopener noreferrer';m.append(w)}
-  let del=0;b.type='button';b.setAttribute('aria-label','حذف '+x.name);b.onclick=()=>{if(!del){del=1;b.textContent='متأكد من الحذف؟';return}api('staff-del',{id:x.id}).then(()=>{rev=0;return load()}).catch(q=>toast(errText(q)))};m.append(b);
+  if(x.code){const w=make('a','','واتساب');w.href='https://wa.me/?text='+encodeURIComponent(`هلا ${x.name}، هذا دخولك لتطبيق ملاحظات الشوروم:\n${siteUrl}\nاضغط على اسمك، ورمزك: ${x.code}\nلا تنطي رمزك لأحد.`);w.target='_blank';w.rel='noopener noreferrer';m.append(w)}
+  b.type='button';b.setAttribute('aria-label','حذف '+x.name);b.onclick=async()=>{if(await confirmBox(`تحذف ${x.name}؟`,'ما يكدر يدخل بعد. ملاحظاته القديمة تبقى.','احذف')===null)return;api('staff-del',{id:x.id}).then(()=>{rev=0;return load()}).catch(q=>toast(errText(q)))};t.append(b);
   f.append(t,i,o,m);return f;
 }
 function drawStaff(){
@@ -431,7 +452,7 @@ function drawStaff(){
 }
 $('sf').onsubmit=async e=>{e.preventDefault();const name=$('sname').value.trim(),dept=$('sdept').value.trim();if(!name||!dept)return toast('اكتب الاسم والقسم');
   try{await api('staff-add',{name,dept});load();$('sf').reset();toast('انحفظ الموظف')}catch(x){toast(errText(x))}};
-$('q').oninput=draw;$('eB').onclick=()=>location.hash='new';
+$('q').oninput=draw;$('depts').onchange=()=>{fDept=$('depts').value;draw()};$('eB').onclick=()=>location.hash='new';
 $('mf').onsubmit=async e=>{e.preventDefault();const v=$('mname').value.trim();if(!v||depts().includes(v))return;try{await api('dept-add',{name:v});load();$('mname').value='';toast('انضاف القسم')}catch(x){toast(errText(x))}};
 
 // النجوم والداشبورد
@@ -451,9 +472,14 @@ function row(name,sub,n,bars,on,first){
 }
 const none=t=>make('p','hint',t);
 const goNotes=(dept,q,st)=>{fDept=dept;$('q').value=q;fSt=st;document.querySelectorAll('[name=fst]').forEach(r=>r.checked=r.value===st);draw();location.hash='manager-notes';scrollTo(0,0)};
-function decide(n,v,box){
-  box.querySelectorAll('button').forEach(b=>b.disabled=true);
-  api('edit',{id:n.id,stars:v}).then(load).then(()=>toast(v>0?'وافقت، وصارت '+(n.d.own?'نجمة':'نص نجمة')+' لـ '+n.d.who:'انحفظت بدون نجمة')).catch(x=>{toast(errText(x));box.querySelectorAll('button').forEach(b=>b.disabled=false)});
+async function decide(n,v,box){
+  const old=n.d.reply||'',B=box.querySelectorAll('button');let r=old;
+  if(v<0){r=await confirmBox('بدون نجمة؟','ملاحظة '+n.d.who+' ما راح تاخذ نجمة.','بدون نجمة',old);if(r===null)return}
+  B.forEach(b=>b.disabled=true);
+  const undo=()=>api('edit',{id:n.id,stars:0,...(r!==old?{reply:old}:{})}).then(load).then(()=>toast('رجعت تنتظر موافقتك')).catch(x=>toast(errText(x)));
+  try{await api('edit',{id:n.id,stars:v,...(r!==old?{reply:r}:{})});await load();toast(v>0?'وافقت، وصارت '+(n.d.own?'نجمة':'نص نجمة')+' لـ '+n.d.who:'انحفظت بدون نجمة',undo)}
+  catch(x){toast(errText(x))}
+  B.forEach(b=>b.disabled=false);
 }
 function okRow(n,btns=[['✓ صح، نجمة',1],['✕ بدون نجمة',-1]],act=(v,a)=>decide(n,v,a)){
   const d=n.d,e=make('div','ok'),o=make('button','op'),t=make('span'),a=make('div','act');o.type='button';o.onclick=()=>open(n);
@@ -461,12 +487,13 @@ function okRow(n,btns=[['✓ صح، نجمة',1],['✕ بدون نجمة',-1]],a
   t.append(make('b','',d.product||d.dept),make('span','',d.problem));if(d.fix)t.append(make('span','','الحل: '+d.fix));if(admin&&!d.own)t.append(make('span','wait',peerTxt(d)));t.append(make('small','',d.who+' · '+d.dept+' · '+when(d.at)));
   a.append(...btns.map(([x,v])=>{const b=make('button',v>0?'yes':'no',admin&&v>0&&!d.own?'✓ صح، نص نجمة':x);b.type='button';b.onclick=()=>act(v,a);return b}));o.append(t);e.append(o,a);return e;
 }
-let okKey='';
+let okKey='',okAll=false;
+const moreBtn=n=>{const b=make('button','ghost',okAll?'اعرض أول 3 بس':`اعرض الكل (${n})`);b.type='button';b.style.width='100%';b.onclick=()=>{okAll=!okAll;drawOk()};return b};
 function drawOk(){
-  const W=notes.filter(n=>!+n.d.stars).sort((a,b)=>a.d.at-b.d.at),k=loaded+W.map(n=>n.id+n.s).join();
+  const W=notes.filter(n=>!+n.d.stars).sort((a,b)=>a.d.at-b.d.at),k=okAll+'|'+loaded+W.map(n=>n.id+n.s).join();
   if(k===okKey)return;okKey=k;
   $('okT').textContent=W.length?`تنتظر موافقتك (${W.length})`:'ماكو ملاحظات تنتظر موافقتك';
-  $('okL').replaceChildren(...W.slice(0,10).map(n=>okRow(n)),...(W.length>10?[none('تطلعلك الباقية من تخلص هاي.')]:[]));
+  $('okL').replaceChildren(...W.slice(0,okAll?W.length:3).map(n=>okRow(n)),...(W.length>3?[moreBtn(W.length)]:[]));
 }
 function drawDash(){
   // بالنموذج: نجمات صاحب الاسم إذا الاسم كامل. بصفحة ملاحظاتي: مجموع كل الملاحظات المعروضة
@@ -495,10 +522,13 @@ function open(id){
   chips($('dst'),'dstat',Object.entries(ST),d.status);chips($('dstar'),'dstr',[['1',d.own?'صح، انطيه نجمة ★':'صح، نص نجمة'],['-1','بدون نجمة'],['0','بعدين أقرر']],String(Math.sign(+d.stars||0)));$('dsf').hidden=!admin;
   $('dproblem').value=d.problem;$('dfix').value=d.fix;$('dreply').value=d.reply||'';
   const mine=admin||(PAGE==='staff'&&notes.includes(n));$('dproblem').readOnly=$('dfix').readOnly=!mine;$('dreply').readOnly=!admin;
-  $('ddel').hidden=$('dsave').hidden=!mine;$('dstf').hidden=!admin;$('drl').hidden=!admin&&!d.reply;delArm=0;$('ddel').textContent='حذف';show($('derr'),'');
-  $('dlg').showModal();$('dlg').scrollTop=0;
+  $('ddel').hidden=$('dsave').hidden=!mine;$('dstf').hidden=!admin;$('drl').hidden=!admin&&!d.reply;show($('derr'),'');
+  history.pushState({dlg:1},'');$('dlg').showModal();$('dlg').scrollTop=0;
 }
 $('dclose').onclick=()=>$('dlg').close();
+if(history.state?.dlg)history.replaceState(null,'');
+$('dlg').addEventListener('close',()=>{if(history.state?.dlg)history.back()});
+addEventListener('popstate',()=>{if(!history.state?.dlg&&$('dlg').open){if($('cf').open)$('cf').close();$('dlg').close()}});
 $('df').onsubmit=async e=>{
   e.preventDefault();const d=cur.d,v={status:picked('dstat')||d.status,problem:$('dproblem').value.trim()||d.problem,fix:$('dfix').value.trim(),reply:$('dreply').value.trim(),stars:+picked('dstr')},ch={};
   for(const k in v)if(v[k]!==(d[k]||(k==='stars'?0:'')))ch[k]=v[k];
@@ -508,7 +538,7 @@ $('df').onsubmit=async e=>{
   $('dsave').disabled=false;
 };
 $('ddel').onclick=async()=>{
-  if(!delArm){delArm=1;$('ddel').textContent='متأكد؟ اضغط للحذف نهائياً';return}
+  if(await confirmBox('تحذف الملاحظة؟','تنحذف نهائياً وما ترجع.','احذف')===null)return;
   $('ddel').disabled=true;
   try{await api('del',{id:cur.id});load();$('dlg').close();toast('انحذفت الملاحظة')}catch(x){show($('derr'),errText(x))}
   $('ddel').disabled=false;
@@ -538,14 +568,14 @@ $('login').onsubmit=async e=>{
   $('lb').disabled=false;
 };
 code('setup','serr','setup',()=>({admin:$('sa').value,key:SETUP}));
-$('other').onclick=()=>{if(!$('fdw').hidden)return ownDept();$('fdw').hidden=false;$('other').textContent='رجعها لقسمي'};
+$('other').onclick=()=>{if(!$('fdw').hidden){ownDept();return saveDraft()}$('fdw').hidden=false;$('other').textContent='رجعها لقسمي'};
 chips($('tper'),'tp',[['0','هذا الشهر'],['1','الشهر الماضي'],['2','كل الوقت']],'0',v=>{tp=+v;drawTop()});
 $('ca').onsubmit=async e=>{e.preventDefault();try{await api('codes',{code:$('nca').value});$('ca').reset();toast('تبدل الرمز')}catch(x){toast(errText(x))}};
 $('gf').onsubmit=async e=>{e.preventDefault();try{await api('guide',{text:$('gt').value});await load();toast('انحفظ الدليل')}catch(x){toast(errText(x))}};
 $('abf').onsubmit=async e=>{e.preventDefault();try{await api('about',{text:$('abt').value});about=$('abt').value;await load();toast('انحفظ الوصف، ويطلع للموظفين')}catch(x){toast(errText(x))}};
 $('copy').onclick=()=>navigator.clipboard.writeText($('slink').textContent).then(()=>toast('انسخ الرابط'),()=>toast('ما انسخ. انسخه بإيدك'));
 $('logout').parentNode.hidden=PAGE==='staff';
-const bye=async()=>{try{await api('logout',{});setToken('');store.set('sr_cache','');all=asks=[];me=null;meKey='';rev=0;loaded=false;location.hash='';setRole(false);merge();gate('login')}catch(x){toast(errText(x))}};$('logout').onclick=$('out').onclick=bye;
+const bye=async()=>{try{await api('logout',{});setToken('');store.set('sr_cache','');all=asks=[];me=null;meKey='';clearForm();rev=0;loaded=false;location.hash='';setRole(false);merge();gate('login')}catch(x){toast(errText(x))}};$('logout').onclick=$('out').onclick=bye;
 setInterval(()=>{if(!document.hidden&&!$('app').hidden)load()},PAGE==='manager'?30000:60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 // يعرض آخر نسخة محفوظة رأساً، وبعدها يجيب الجديد
