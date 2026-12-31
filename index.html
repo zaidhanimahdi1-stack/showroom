@@ -42,7 +42,7 @@ nav a[aria-current]{background:var(--bg);color:var(--ink)}
 </style>
 <header><div class="wrap">
 <h1 id="ttl">ملاحظات الشوروم</h1><p>الرابية الخضراء</p><div id="meBar" hidden><span><b id="meN"></b> <span id="meD"></span></span><button type="button" id="meX">مو أنت؟ بدّل</button></div><span id="mystars" hidden></span>
-<nav id="nav" hidden><a href="#new" id="t-new">ملاحظة جديدة</a><a href="#notes" id="t-notes">ملاحظاتي</a><a href="#top" id="t-top">المسابقة</a><a href="#manager" id="t-dash" hidden>الداشبورد</a><a href="#manager-notes" id="t-mnotes" hidden>الملاحظات<b id="badge" hidden></b></a><a href="#manager-settings" id="t-set" hidden>الإعدادات</a></nav>
+<nav id="nav" hidden><a href="#new" id="t-new">ملاحظة جديدة</a><a href="#notes" id="t-notes">ملاحظاتي</a><a href="#top" id="t-top">موظف الشهر</a><a href="#manager" id="t-dash" hidden>الداشبورد</a><a href="#manager-notes" id="t-mnotes" hidden>الملاحظات<b id="badge" hidden></b></a><a href="#manager-settings" id="t-set" hidden>الإعدادات</a></nav>
 </div></header>
 <div class="wrap"><p class="msg" id="sys" role="status" hidden></p></div>
 
@@ -110,6 +110,7 @@ button.rw:hover{background:light-dark(#f1f8f3,#0f2719)}
 <section id="v-who" class="wrap" hidden><h2>منو إنت؟</h2><p class="hint">اختار اسمك مرة وحدة، والتطبيق يتذكرك على هذا التلفون.</p><div id="names"></div><details id="nd"><summary>اسمي مو موجود</summary><form id="nf"><label><span class="lab">اسمك</span><input id="nn" maxlength="60" autocomplete="name"></label><label><span class="lab">قسمك</span><select id="nq"></select></label><button class="main">ابدي</button></form></details></section>
 <style>
 #v-top{padding-block:24px 60px;max-width:760px}
+#v-top h2{font-size:30px;margin-bottom:10px}#about{white-space:pre-line;overflow-wrap:anywhere;margin-bottom:20px;max-width:65ch}
 #v-top .say{font-weight:600;margin:16px 0 0}
 #pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin:22px 0 30px}
 #pod>div{display:flex;flex-direction:column;text-align:center;gap:8px}
@@ -123,7 +124,7 @@ button.rw:hover{background:light-dark(#f1f8f3,#0f2719)}
 #lad .r{font-weight:800;font-size:20px;text-align:center}#lad small{display:block;color:var(--soft);font-size:14px}#lad .n{font-weight:800;font-size:18px;white-space:nowrap}
 #lad .me{background:light-dark(#fff6cf,#2d2708);border-radius:10px;border-color:transparent}
 </style>
-<section id="v-top" class="wrap" hidden><div class="chips" id="tper"></div><p class="say" id="say"></p><div id="pod"></div><div id="lad"></div></section>
+<section id="v-top" class="wrap" hidden><h2>موظف الشهر</h2><p id="about" hidden></p><div class="chips" id="tper"></div><p class="say" id="say"></p><div id="pod"></div><div id="lad"></div></section>
 <section id="v-new" class="wrap">
 <form id="f">
 <div class="shot">
@@ -169,6 +170,7 @@ summary{min-height:44px;cursor:pointer;font-weight:600}
 </style>
 <section id="v-set" class="wrap" hidden><div id="mng"><h2>الأقسام</h2><form id="mf"><input id="mname" maxlength="40" placeholder="اسم القسم الجديد" aria-label="اسم القسم الجديد"><button class="main">أضف</button></form><div class="chips" id="mlist"></div>
 <h2 style="margin-top:30px">الموظفين وأقسامهم</h2><div id="slist"></div><form id="sf"><input id="sname" maxlength="60" placeholder="اسم الموظف" aria-label="اسم الموظف"><input id="sdept" maxlength="60" list="dl" placeholder="القسم" aria-label="قسم الموظف"><datalist id="dl"></datalist><button class="main">احفظ</button></form>
+<h2 style="margin-top:30px">وصف موظف الشهر</h2><p class="hint">يطلع للموظفين فوق الترتيب. اكتب شنو فائدة المسابقة والجائزة.</p><form id="abf" style="flex-direction:column;align-items:flex-start"><textarea id="abt" maxlength="1000" aria-label="وصف موظف الشهر" placeholder="مثلاً: أكثر موظف يجمع نجمات بالشهر يصير موظف الشهر وياخذ جائزة"></textarea><button class="main">احفظ الوصف</button></form>
 <h2 style="margin-top:30px">رابط الموظفين</h2><p class="hint">دز هذا الرابط للموظفين. يدخلون بيه بدون رمز.</p><p id="slink" dir="ltr" style="overflow-wrap:anywhere;text-align:right;margin:8px 0"></p>
 <button type="button" class="main" id="copy">انسخ الرابط</button> <button type="button" class="ghost" id="newlink">سوي رابط جديد</button>
 <p class="hint">إذا واحد ترك الشغل، سوي رابط جديد ودزه للباقين. الرابط القديم يتوقف.</p>
@@ -255,7 +257,8 @@ let me=null;try{me=JSON.parse(store.get('sr_me'))}catch{}
 if(!me?.name||!me?.dept)me=null;
 function setMe(m){me=m;store.set('sr_me',m?JSON.stringify(m):'');applyMe();merge();route();scrollTo(0,0)}
 // قسم الموظف ياخذه من قائمة المدير، حتى إذا المدير بدّله يتبدل وحده
-let board={},tp=0;
+let board={},tp=0,about='';
+function setAbout(t){show($('about'),t);if($('abt').value===about)$('abt').value=t;about=t}
 const nStar=n=>n===1?'نجمة وحدة':n===2?'نجمتين':n<=10?n+' نجمات':n+' نجمة';
 function drawTop(){
   if(PAGE!=='staff')return;const M=new Map(staff.map(x=>[norm(x.name),{name:x.name,dept:x.dept,n:0}]));
@@ -266,9 +269,9 @@ function drawTop(){
     k.append(make('b','',String(p)),make('span','',g.length?nStar(g[0].n):''));e.append(w,k);return e}));
   $('lad').replaceChildren(...L.map(x=>{const e=make('div',x===mine?'me':''),t=make('span'),n=make('span','n');t.append(make('b','',x.name+(x===mine?' (أنت)':'')));if(x.dept)t.append(make('small','',x.dept));n.append(x.n+' ',make('span','star','★'));e.append(make('span','r',x.n?String(rank(x)):'-'),t,n);return e}));
   let s='';const d=new Date(),left=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate();
-  if(tp===0){const end=left===0?'اليوم آخر يوم بمسابقة هذا الشهر.':left===1?'باقي يوم واحد على نهاية الشهر.':left===2?'باقي يومين على نهاية الشهر.':`باقي ${left} ${left<=10?'أيام':'يوم'} على نهاية الشهر.`;
+  if(tp===0){const end=left===0?'اليوم آخر يوم بهذا الشهر.':left===1?'باقي يوم واحد على نهاية الشهر.':left===2?'باقي يومين على نهاية الشهر.':`باقي ${left} ${left<=10?'أيام':'يوم'} على نهاية الشهر.`;
     const rk=mine?rank(mine):0;s=(!mine?'':!rk?'بعدك ما عندك نجمات هذا الشهر. دز ملاحظة وابدي. ':rk===1?(L.filter(x=>rank(x)===1).length>1?'أنت بالمركز الأول، بس مو وحدك. ':'أنت بالمركز الأول! '):`أنت بالمركز ${rk}، ويفصلك عن اللي قبلك ${nStar(lv[rk-2]-mine.n)}. `)+end}
-  else if(tp===1)s=lv.length?'النتيجة النهائية للشهر الماضي.':'ماكو نجمات بالشهر الماضي.';else s='مجموع النجمات من بداية المسابقة.';
+  else if(tp===1)s=lv.length?'النتيجة النهائية للشهر الماضي.':'ماكو نجمات بالشهر الماضي.';else s='مجموع النجمات من البداية.';
   $('say').textContent=s;
 }
 function applyMe(){
@@ -470,7 +473,7 @@ async function load(again){
     show($('sys'),'');
     if($('app').hidden)gate('app');
     rev=j.rev;loaded=true;all=j.notes;setRole(forced&&j.admin);
-    extra=j.depts;staff=j.staff;board=j.board||{};if(PAGE==='staff')store.set('sr_cache',JSON.stringify({notes:j.notes.slice(0,60),depts:j.depts,staff:j.staff,board:j.board}));if(j.key)$('slink').textContent=new URL('../?k='+j.key,location.href.split(/[?#]/)[0]).href;merge();drawStaff();
+    extra=j.depts;staff=j.staff;board=j.board||{};setAbout(j.about||'');if(PAGE==='staff')store.set('sr_cache',JSON.stringify({notes:j.notes.slice(0,60),depts:j.depts,staff:j.staff,board:j.board,about:j.about}));if(j.key)$('slink').textContent=new URL('../?k='+j.key,location.href.split(/[?#]/)[0]).href;merge();drawStaff();
   }catch(e){if(e?.code==='login'&&PAGE==='staff'&&again!==1){try{await join()}catch(x){store.set('sr_cache','');return show($('sys'),ERR[x?.code]||'ماكو اتصال بالسيرفر. راح نحاول مرة ثانية.')}return load(1)}if(e?.code!=='login')show($('sys'),ERR[e?.code]||'ماكو اتصال بالسيرفر. راح نحاول مرة ثانية.')}
 }
 const code=(form,err,act,get)=>$(form).onsubmit=async e=>{e.preventDefault();show($(err),'');try{await api(act,get());rev=0;$(form).reset();await load()}catch(x){show($(err),errText(x))}};
@@ -481,6 +484,7 @@ $('other').onclick=()=>{if(!$('fdw').hidden)return ownDept();$('fdw').hidden=fal
 $('nf').onsubmit=e=>{e.preventDefault();const n=$('nn').value.trim().replace(/\s+/g,' ');if(n.length<2||!$('nq').value)return toast('اكتب اسمك واختار قسمك');const x=staff.find(p=>norm(p.name)===norm(n));setMe(x?{name:x.name,dept:x.dept}:{name:n,dept:$('nq').value})};
 applyMe();chips($('tper'),'tp',[['0','هذا الشهر'],['1','الشهر الماضي'],['2','كل الوقت']],'0',v=>{tp=+v;drawTop()});
 $('ca').onsubmit=async e=>{e.preventDefault();try{await api('codes',{code:$('nca').value});$('ca').reset();toast('تبدل الرمز')}catch(x){toast(errText(x))}};
+$('abf').onsubmit=async e=>{e.preventDefault();try{await api('about',{text:$('abt').value});about=$('abt').value;await load();toast('انحفظ الوصف، ويطلع للموظفين')}catch(x){toast(errText(x))}};
 $('copy').onclick=()=>navigator.clipboard.writeText($('slink').textContent).then(()=>toast('انسخ الرابط'),()=>toast('ما انسخ. انسخه بإيدك'));
 $('logout').parentNode.hidden=PAGE==='staff';let nlArm=0;$('newlink').onclick=async()=>{if(!nlArm){nlArm=1;$('newlink').textContent='متأكد؟ الرابط الحالي يتوقف';return}nlArm=0;$('newlink').textContent='سوي رابط جديد';try{await api('new-link',{});await load();toast('صار رابط جديد')}catch(x){toast(errText(x))}};
 $('logout').onclick=async()=>{try{await api('logout',{});setToken('');all=[];rev=0;loaded=false;location.hash='';setRole(false);merge();gate('login')}catch(x){toast(errText(x))}};
@@ -488,7 +492,7 @@ setInterval(()=>{if(!document.hidden&&!$('app').hidden)load()},PAGE==='manager'?
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 // يعرض آخر نسخة محفوظة رأساً، وبعدها يجيب الجديد
 let c=null;if(PAGE==='staff'&&tokenMem)try{c=JSON.parse(store.get('sr_cache'))}catch{}
-if(c?.staff){all=c.notes;extra=c.depts;staff=c.staff;board=c.board||{};setRole(false);gate('app');applyMe();merge();drawStaff()}else show($('sys'),'جاري التحميل…');
+if(c?.staff){all=c.notes;extra=c.depts;staff=c.staff;board=c.board||{};setAbout(c.about||'');setRole(false);gate('app');applyMe();merge();drawStaff()}else show($('sys'),'جاري التحميل…');
 load();
 draw();
 }
