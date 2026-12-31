@@ -213,7 +213,7 @@ let device=store.get('sr_device');if(!device){device=[...crypto.getRandomValues(
 async function api(act,body){
   const o={headers:{'x-token':tokenMem}};
   if(body!==undefined){o.method='POST';const f=body instanceof Blob;o.headers['Content-Type']=f?'image/jpeg':'application/json';o.body=f?body:JSON.stringify(body)}
-  const r=await fetch(API+'?do='+act,{cache:'no-store',...o}),j=await r.json().catch(()=>({error:'server'}));
+  const r=await fetch(API+'?forceFunctionRegion=eu-central-1&do='+act,{cache:'no-store',...o}),j=await r.json().catch(()=>({error:'server'}));
   if(j.error==='login')gate('login');
   if(!r.ok||j.error)throw{code:j.error||'server'};if(j.token)setToken(j.token);return j;
 }
@@ -432,13 +432,14 @@ const LINK=new URLSearchParams(location.search).get('k')||store.get('sr_link')||
 const join=()=>joining??=api('login',{page:'staff',code:LINK,device}).then(()=>{store.set('sr_link',LINK);rev=0}).finally(()=>joining=null);
 async function load(again){
   try{
+    if(PAGE==='staff'&&!tokenMem)await join();
     const j=await api('list'+(rev?'&rev='+rev:''));if(j.same){show($('sys'),'');return}if(j.setup){if(forced)return gate('setup');return show($('sys'),'التطبيق بعده ما مضبوط. المدير يفتح لوحته أول مرة ويختار الرموز.')}
     if(forced&&!j.admin)return gate('login');
     show($('sys'),'');
     if($('app').hidden)gate('app');
     rev=j.rev;loaded=true;all=j.notes;setRole(forced&&j.admin);
-    extra=j.depts;staff=j.staff;if(j.key)$('slink').textContent=new URL('../?k='+j.key,location.href.split(/[?#]/)[0]).href;merge();drawStaff();
-  }catch(e){if(e?.code==='login'&&PAGE==='staff'&&again!==1){try{await join()}catch(x){return show($('sys'),ERR[x?.code]||'ماكو اتصال بالسيرفر. راح نحاول مرة ثانية.')}return load(1)}if(e?.code!=='login')show($('sys'),ERR[e?.code]||'ماكو اتصال بالسيرفر. راح نحاول مرة ثانية.')}
+    extra=j.depts;staff=j.staff;if(PAGE==='staff')store.set('sr_cache',JSON.stringify({notes:j.notes.slice(0,60),depts:j.depts,staff:j.staff}));if(j.key)$('slink').textContent=new URL('../?k='+j.key,location.href.split(/[?#]/)[0]).href;merge();drawStaff();
+  }catch(e){if(e?.code==='login'&&PAGE==='staff'&&again!==1){try{await join()}catch(x){store.set('sr_cache','');return show($('sys'),ERR[x?.code]||'ماكو اتصال بالسيرفر. راح نحاول مرة ثانية.')}return load(1)}if(e?.code!=='login')show($('sys'),ERR[e?.code]||'ماكو اتصال بالسيرفر. راح نحاول مرة ثانية.')}
 }
 const code=(form,err,act,get)=>$(form).onsubmit=async e=>{e.preventDefault();show($(err),'');try{await api(act,get());rev=0;$(form).reset();await load()}catch(x){show($(err),errText(x))}};
 code('login','lerr','login',()=>({code:$('code').value,page:PAGE,device}));
@@ -453,6 +454,9 @@ $('logout').parentNode.hidden=PAGE==='staff';let nlArm=0;$('newlink').onclick=as
 $('logout').onclick=async()=>{try{await api('logout',{});setToken('');all=[];rev=0;loaded=false;location.hash='';setRole(false);merge();gate('login')}catch(x){toast(errText(x))}};
 setInterval(()=>{if(!document.hidden&&!$('app').hidden)load()},PAGE==='manager'?30000:60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+// يعرض آخر نسخة محفوظة رأساً، وبعدها يجيب الجديد
+let c=null;if(PAGE==='staff'&&tokenMem)try{c=JSON.parse(store.get('sr_cache'))}catch{}
+if(c?.staff){all=c.notes;extra=c.depts;staff=c.staff;setRole(false);gate('app');applyMe();merge();drawStaff()}else show($('sys'),'جاري التحميل…');
 load();
 draw();
 }
