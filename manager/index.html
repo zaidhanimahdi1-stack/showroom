@@ -235,7 +235,7 @@ async function api(act,body){
   if(j.error==='login')gate('login');
   if(!r.ok||j.error)throw{code:j.error||'server'};if(j.token)setToken(j.token);return j;
 }
-const gate=g=>{$('login').hidden=g!=='login'||PAGE==='staff';$('setup').hidden=g!=='setup';$('app').hidden=$('nav').hidden=g!=='app'};
+const gate=g=>{if(g!=='app'&&PAGE==='manager')show($('sys'),'');$('login').hidden=g!=='login'||PAGE==='staff';$('setup').hidden=g!=='setup';$('app').hidden=$('nav').hidden=g!=='app'};
 let tt;const toast=t=>{show($('toast'),t);clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3500)};
 function chips(box,name,opts,sel,on){
   box.replaceChildren(...opts.map(([v,t],i)=>{const l=make('label'),r=make('input');r.type='radio';r.name=name;r.value=v;r.id=name+i;r.checked=v===sel;if(on)r.onchange=()=>on(v);l.append(r,make('span','',t));return l}));
