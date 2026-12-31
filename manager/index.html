@@ -41,7 +41,7 @@ nav a[aria-current]{background:var(--bg);color:var(--ink)}
 #badge{display:inline-block;min-width:26px;text-align:center;background:var(--tag);color:#1c1700;border-radius:6px;padding:0 7px;margin-inline-start:6px;font-size:14px}
 </style>
 <header><div class="wrap">
-<h1 id="ttl">ملاحظات الشوروم</h1><p>الرابية الخضراء</p><span id="mystars" hidden></span>
+<h1 id="ttl">ملاحظات الشوروم</h1><p>الرابية الخضراء</p><div id="meBar" hidden><span><b id="meN"></b> <span id="meD"></span></span><button type="button" id="meX">مو أنت؟ بدّل</button></div><span id="mystars" hidden></span>
 <nav id="nav" hidden><a href="#new" id="t-new">ملاحظة جديدة</a><a href="#notes" id="t-notes">ملاحظاتي</a><a href="#manager" id="t-dash" hidden>الداشبورد</a><a href="#manager-notes" id="t-mnotes" hidden>الملاحظات<b id="badge" hidden></b></a><a href="#manager-settings" id="t-set" hidden>الإعدادات</a></nav>
 </div></header>
 <div class="wrap"><p class="msg" id="sys" role="status" hidden></p></div>
@@ -90,6 +90,11 @@ button.rw:hover{background:light-dark(#f1f8f3,#0f2719)}
 .mgr header{background:#1c1700}.mgr header h1{color:var(--tag)}
 #deny{text-align:center;padding:70px 16px}#deny p{margin:8px 0 18px;color:var(--soft)}#deny a{display:inline-block;padding:11px 20px;border-radius:8px;text-decoration:none}
 #v-set{padding-block:28px 60px}
+#meBar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:12px}#meBar b{font-size:19px}#meX{color:#fff;border:1.5px solid #ffffff80;padding:4px 14px;font-size:14px}
+#v-who{padding-block:28px 60px;max-width:760px}#v-who h2{font-size:28px}#names{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin:18px 0 26px}
+#names button{text-align:start;border:1.5px solid var(--line);background:var(--field);padding:12px 16px;min-height:64px}#names b{display:block;font-size:17px}#names span{color:var(--soft);font-size:14px}
+#nf{display:grid;gap:12px;max-width:440px;margin-top:10px}#nf select{appearance:auto}
+#dline{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
 #mystars{display:inline-block;background:var(--tag);color:#1c1700;border-radius:8px;padding:5px 14px;font-weight:600;margin-bottom:16px}
 @media(max-width:620px){.kp{grid-template-columns:repeat(3,minmax(0,1fr))}.kp div:first-child{grid-column:1/-1}.kp div{padding:10px 12px}}
 </style>
@@ -102,6 +107,7 @@ button.rw:hover{background:light-dark(#f1f8f3,#0f2719)}
 <div><h2>الملاحظات حسب القسم</h2><p class="key"><span class="o">مفتوحة</span><span>انحلت</span></p><div id="bd"></div></div>
 <div><h2>أكثر المشاكل تكراراً</h2><div id="bk"></div></div></div>
 </div></section>
+<section id="v-who" class="wrap" hidden><h2>منو إنت؟</h2><p class="hint">اختار اسمك مرة وحدة، والتطبيق يتذكرك على هذا التلفون.</p><div id="names"></div><details id="nd"><summary>اسمي مو موجود</summary><form id="nf"><label><span class="lab">اسمك</span><input id="nn" maxlength="60" autocomplete="name"></label><label><span class="lab">قسمك</span><select id="nq"></select></label><button class="main">ابدي</button></form></details></section>
 <section id="v-new" class="wrap">
 <form id="f">
 <div class="shot">
@@ -112,8 +118,9 @@ button.rw:hover{background:light-dark(#f1f8f3,#0f2719)}
 <button type="button" id="noimg" hidden>شيل الصورة</button>
 </div>
 <div class="fields">
-<div><label><span class="lab">اسمك</span><input id="who" maxlength="60" autocomplete="off" placeholder="اكتب اسمك وقسمك يتحدد وحده"></label><div class="chips" id="sug"></div></div>
-<fieldset><legend>القسم</legend><div class="chips" id="fd"></div></fieldset>
+<div hidden><input id="who"><div id="sug"></div></div>
+<div id="dline"><span>القسم: <b id="dNow"></b></span><button type="button" class="ghost" id="other">ملاحظة عن قسم ثاني</button></div>
+<fieldset id="fdw" hidden><legend>أي قسم؟</legend><div class="chips" id="fd"></div></fieldset>
 <fieldset><legend>نوع المشكلة</legend><div class="chips" id="fk"></div></fieldset>
 <label><span class="lab">اسم المنتج أو الكود (اختياري)</span><input id="product" maxlength="120" autocomplete="off"></label>
 <label><span class="lab">شنو المشكلة؟</span><textarea id="problem" maxlength="1500" placeholder="مثلاً: السعر على الرف غير السعر بالسيستم"></textarea></label>
@@ -206,7 +213,7 @@ let device=store.get('sr_device');if(!device){device=[...crypto.getRandomValues(
 async function api(act,body){
   const o={headers:{'x-token':tokenMem}};
   if(body!==undefined){o.method='POST';const f=body instanceof Blob;o.headers['Content-Type']=f?'image/jpeg':'application/json';o.body=f?body:JSON.stringify(body)}
-  const r=await fetch(API+'?do='+act,{cache:'no-store',...o}),j=await r.json().catch(()=>({error:'server'}));
+  const r=await fetch(API+'?forceFunctionRegion=eu-central-1&do='+act,{cache:'no-store',...o}),j=await r.json().catch(()=>({error:'server'}));
   if(j.error==='login')gate('login');
   if(!r.ok||j.error)throw{code:j.error||'server'};if(j.token)setToken(j.token);return j;
 }
@@ -220,6 +227,7 @@ let deptKey='',nameAuto=false;
 const sugBtns=a=>$('sug').replaceChildren(...a.map(x=>{const b=make('button','',x.name);b.type='button';b.onclick=()=>{$('who').value=x.name;nameAuto=false;whoMatch();drawDash()};return b}));
 // اختار القسم أول: الاسم ينكتب وحده. إذا الاسم مكتوب من قبل يبقى، ويطلع اسم المسؤول كاقتراح
 function pickDept(v){
+  if(PAGE==='staff'){dSel=v;$('dNow').textContent=v;return}
   dSel=v;const P=staff.filter(x=>x.dept===v),w=norm($('who').value);
   if(!w||nameAuto){const o=P.length===1?P[0]:null;$('who').value=o?o.name:'';auto=o?o.name+'|'+o.dept:'';nameAuto=true;sugBtns(o?[]:P)}
   else sugBtns(P.some(x=>norm(x.name)===w)?[]:P);
@@ -227,6 +235,16 @@ function pickDept(v){
 }
 function drawDepts(sel){if(sel!=null)dSel=sel;const k=depts().join('|');if(k===deptKey&&sel==null)return;deptKey=k;chips($('fd'),'dept',pairs(depts()),dSel,pickDept)}
 // مطابقة الاسم مهما انكتبت الهمزة أو التاء المربوطة أو الفراغات
+let me=null;try{me=JSON.parse(store.get('sr_me'))}catch{}
+if(!me?.name||!me?.dept)me=null;
+function setMe(m){me=m;store.set('sr_me',m?JSON.stringify(m):'');applyMe();merge();route();scrollTo(0,0)}
+// قسم الموظف ياخذه من قائمة المدير، حتى إذا المدير بدّله يتبدل وحده
+function applyMe(){
+  if(PAGE!=='staff')return;const x=me&&staff.find(p=>norm(p.name)===norm(me.name));
+  if(x&&x.dept!==me.dept){me={name:x.name,dept:x.dept};store.set('sr_me',JSON.stringify(me))}
+  $('who').value=me?.name||'';$('meN').textContent=me?.name||'';$('meD').textContent=me?.dept||'';ownDept();
+}
+function ownDept(){auto=me?me.name+'|'+me.dept:'';drawDepts(me?.dept||'');$('fdw').hidden=true;$('other').textContent='ملاحظة عن قسم ثاني';$('dNow').textContent=dSel}
 const norm=t=>t.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/\s+/g,'').toLowerCase();
 function whoMatch(){
   const v=norm($('who').value),hit=v.length>1?staff.filter(x=>norm(x.name).startsWith(v)):[],full=staff.find(x=>norm(x.name)===v),one=full||(hit.length===1?hit[0]:null);
@@ -237,7 +255,7 @@ function whoMatch(){
 }
 drawDepts();chips($('fk'),'kind',pairs(KINDS),'');
 chips($('sts'),'fst',[['open','المفتوحة'],['new','جديدة'],['doing','قيد الحل'],['done','انحلت'],['all','الكل']],fSt,v=>{fSt=v;draw()});
-$('who').value=store.get('who')||'';$('who').oninput=()=>{nameAuto=false;whoMatch();drawDash()};
+$('who').oninput=()=>{nameAuto=false;whoMatch();drawDash()};
 
 // صفحتين منفصلات: ‎#manager للمدير، وأي شي ثاني للموظف
 const VIEWS={new:['v-new','t-new'],notes:['v-notes','t-notes'],manager:['dash','t-dash'],'manager-notes':['v-notes','t-mnotes'],'manager-settings':['v-set','t-set']};
@@ -246,6 +264,8 @@ function route(){
   const M=h.startsWith('manager'),was=admin;admin=M&&owner;const no=M&&!owner;
   for(const x of['v-new','v-notes','dash','v-set'])$(x).hidden=no||x!==VIEWS[h][0];
   for(const [k,[,t]] of Object.entries(VIEWS)){$(t).hidden=no||k.startsWith('manager')!==M;k===h?$(t).setAttribute('aria-current','page'):$(t).removeAttribute('aria-current')}
+  const ask=PAGE==='staff'&&!me;$('v-who').hidden=!ask;$('meBar').hidden=PAGE!=='staff'||ask;
+  if(ask){$('v-new').hidden=$('v-notes').hidden=$('t-new').hidden=$('t-notes').hidden=true}
   $('deny').hidden=!no;$('dnA').hidden=!known;$('dnT').textContent=known?'هاي الصفحة للمدير بس':'جاري التحقق…';$('dnP').textContent=known?'حسابك ما عنده صلاحية على لوحة المدير.':'';
   document.documentElement.classList.toggle('mgr',M);$('ttl').textContent=M?'لوحة المدير':'ملاحظات الشوروم';
   if(no)$('mystars').hidden=true;$('depts').hidden=!admin;if(was!==admin){fDept='';$('q').value='';merge()}else if(known)drawDash();
@@ -268,17 +288,17 @@ $('fcam').onchange=take;$('fgal').onchange=take;$('noimg').onclick=()=>setPhoto(
 const toBlob=u=>{const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})};
 
 $('f').onsubmit=async e=>{
-  e.preventDefault();if(busy)return;const sm=whoMatch();if(sm)$('who').value=sm.name;$('sug').replaceChildren();
+  e.preventDefault();if(busy)return;
   const d={dept:dSel,kind:picked('kind')||'غير ذلك',product:$('product').value.trim(),problem:$('problem').value.trim(),fix:$('fix').value.trim(),who:$('who').value.trim()};
-  const miss=!d.who?'اكتب اسمك.':!d.dept?'اسمك ما موجود بالقائمة. اختار القسم.':!d.problem?'اكتب شنو المشكلة.':'';
+  const miss=!d.who?'اكتب اسمك.':!d.dept?'اختار القسم.':!d.problem?'اكتب شنو المشكلة.':'';
   if(miss)return show($('ferr'),miss);
   show($('ferr'),'');busy=true;$('send').disabled=true;$('send').textContent='جاي ندزها…';
   try{
     if(photo&&!upId)upId=(await api('photo',toBlob(photo))).id;
     await api('add',{...d,photo:upId||''});load();
-    store.set('who',d.who);setPhoto(null);for(const i of['product','problem','fix'])$(i).value='';
+    setPhoto(null);for(const i of['product','problem','fix'])$(i).value='';
     document.querySelectorAll('[name=kind]').forEach(r=>r.checked=false);
-    toast('وصلت الملاحظة. تكسب نجمة من يوافق عليها المدير');scrollTo(0,0);
+    ownDept();toast('وصلت الملاحظة. تكسب نجمة من يوافق عليها المدير');scrollTo(0,0);
   }catch(x){show($('ferr'),errText(x))}
   busy=false;$('send').disabled=false;$('send').textContent='دز الملاحظة';
 };
@@ -312,7 +332,10 @@ function draw(){
 function drawStaff(){
   $('slist').replaceChildren(...staff.map(x=>{const w=make('div'),t=make('p'),b=make('button','danger','حذف');t.append(make('b','',x.name),make('span','',x.dept));b.type='button';b.setAttribute('aria-label','حذف '+x.name);b.onclick=()=>api('staff-del',{id:x.id}).then(load).catch(z=>toast(errText(z)));w.append(t,b);return w}));
   $('dl').replaceChildren(...depts().map(d=>{const o=make('option');o.value=d;return o}));
-  drawDepts();whoMatch();drawDash();
+  drawDepts();drawDash();if(PAGE!=='staff')return;
+  $('names').replaceChildren(...staff.map(x=>{const b=make('button');b.type='button';b.append(make('b','',x.name),make('span','',x.dept));b.onclick=()=>{setMe({name:x.name,dept:x.dept});toast('هلا '+x.name)};return b}));
+  const old=$('nq').value;$('nq').replaceChildren(...depts().map(d=>{const o=make('option','',d);o.value=d;return o}));if(old)$('nq').value=old;
+  if(me){const x=staff.find(p=>norm(p.name)===norm(me.name));if(x&&x.dept!==me.dept)applyMe()}
 }
 $('sf').onsubmit=async e=>{e.preventDefault();const name=$('sname').value.trim(),dept=$('sdept').value.trim();if(!name||!dept)return toast('اكتب الاسم والقسم');
   try{await api('staff-add',{name,dept});load();$('sf').reset();toast('انحفظ الموظف')}catch(x){toast(errText(x))}};
@@ -356,9 +379,8 @@ function drawOk(){
 }
 function drawDash(){
   // بالنموذج: نجمات صاحب الاسم إذا الاسم كامل. بصفحة ملاحظاتي: مجموع كل الملاحظات المعروضة
-  const w=norm($('who').value),P1=location.hash==='#notes'?null:staff.find(x=>norm(x.name)===w);
-  const mine=P1?notes.filter(n=>norm(n.d.who)===w):notes,sum=a=>a.reduce((s,n)=>s+starsOf(n.d),0);
-  $('mystars').hidden=admin||!loaded||location.hash.startsWith('#manager');if(!admin)$('mystars').textContent=(P1?`نجمات ${P1.name}: `:'نجماتك: ')+sum(mine)+' ★';
+  const mine=notes,sum=a=>a.reduce((s,n)=>s+starsOf(n.d),0);
+  $('mystars').hidden=admin||!loaded||!me||location.hash.startsWith('#manager');if(!admin)$('mystars').textContent='نجماتك: '+sum(mine)+' ★';
   if(!admin)return;drawOk();
   const P=notes.filter(n=>inPer(n.d.at)),done=P.filter(n=>n.d.status==='done'),open_=P.length-done.length,t=done.filter(n=>n.d.doneAt>n.d.at);
   $('kp').replaceChildren(...[[open_,'مفتوحة تنتظر حل'],[P.length,'كل الملاحظات'],[P.length?Math.round(done.length/P.length*100)+'%':'0','انحلت'],[t.length?dur(t.reduce((s,n)=>s+n.d.doneAt-n.d.at,0)/t.length):'ماكو بعد','متوسط وقت الحل']].map(([a,b])=>{const e=make('div');e.append(make('b','',a),make('span','',b));return e}));
@@ -404,29 +426,37 @@ $('ddel').onclick=async()=>{
 };
 
 // الاتصال
-function merge(){notes=all.filter(d=>admin||d.mine).map(d=>({id:d.id,s:JSON.stringify(d)+admin,d}));drawDepts();draw()}
+function merge(){notes=all.filter(d=>admin||(d.mine&&me&&norm(d.who)===norm(me.name))).map(d=>({id:d.id,s:JSON.stringify(d)+admin,d}));drawDepts();draw()}
 // الموظف يدخل بالمفتاح الموجود بالرابط، بدون ما يكتب شي
 const LINK=new URLSearchParams(location.search).get('k')||store.get('sr_link')||'';let joining=null;
 const join=()=>joining??=api('login',{page:'staff',code:LINK,device}).then(()=>{store.set('sr_link',LINK);rev=0}).finally(()=>joining=null);
 async function load(again){
   try{
+    if(PAGE==='staff'&&!tokenMem)await join();
     const j=await api('list'+(rev?'&rev='+rev:''));if(j.same){show($('sys'),'');return}if(j.setup){if(forced)return gate('setup');return show($('sys'),'التطبيق بعده ما مضبوط. المدير يفتح لوحته أول مرة ويختار الرموز.')}
     if(forced&&!j.admin)return gate('login');
     show($('sys'),'');
     if($('app').hidden)gate('app');
     rev=j.rev;loaded=true;all=j.notes;setRole(forced&&j.admin);
-    extra=j.depts;staff=j.staff;if(j.key)$('slink').textContent=new URL('../?k='+j.key,location.href.split(/[?#]/)[0]).href;merge();drawStaff();
-  }catch(e){if(e?.code==='login'&&PAGE==='staff'&&again!==1){try{await join()}catch(x){return show($('sys'),ERR[x?.code]||'ماكو اتصال بالسيرفر. راح نحاول مرة ثانية.')}return load(1)}if(e?.code!=='login')show($('sys'),ERR[e?.code]||'ماكو اتصال بالسيرفر. راح نحاول مرة ثانية.')}
+    extra=j.depts;staff=j.staff;if(PAGE==='staff')store.set('sr_cache',JSON.stringify({notes:j.notes.slice(0,60),depts:j.depts,staff:j.staff}));if(j.key)$('slink').textContent=new URL('../?k='+j.key,location.href.split(/[?#]/)[0]).href;merge();drawStaff();
+  }catch(e){if(e?.code==='login'&&PAGE==='staff'&&again!==1){try{await join()}catch(x){store.set('sr_cache','');return show($('sys'),ERR[x?.code]||'ماكو اتصال بالسيرفر. راح نحاول مرة ثانية.')}return load(1)}if(e?.code!=='login')show($('sys'),ERR[e?.code]||'ماكو اتصال بالسيرفر. راح نحاول مرة ثانية.')}
 }
 const code=(form,err,act,get)=>$(form).onsubmit=async e=>{e.preventDefault();show($(err),'');try{await api(act,get());rev=0;$(form).reset();await load()}catch(x){show($(err),errText(x))}};
 code('login','lerr','login',()=>({code:$('code').value,page:PAGE,device}));
 code('setup','serr','setup',()=>({admin:$('sa').value,key:SETUP,device}));
+$('meX').onclick=()=>setMe(null);
+$('other').onclick=()=>{if(!$('fdw').hidden)return ownDept();$('fdw').hidden=false;$('other').textContent='رجعها لقسمي'};
+$('nf').onsubmit=e=>{e.preventDefault();const n=$('nn').value.trim().replace(/\s+/g,' ');if(n.length<2||!$('nq').value)return toast('اكتب اسمك واختار قسمك');const x=staff.find(p=>norm(p.name)===norm(n));setMe(x?{name:x.name,dept:x.dept}:{name:n,dept:$('nq').value})};
+applyMe();
 $('ca').onsubmit=async e=>{e.preventDefault();try{await api('codes',{code:$('nca').value});$('ca').reset();toast('تبدل الرمز')}catch(x){toast(errText(x))}};
 $('copy').onclick=()=>navigator.clipboard.writeText($('slink').textContent).then(()=>toast('انسخ الرابط'),()=>toast('ما انسخ. انسخه بإيدك'));
 $('logout').parentNode.hidden=PAGE==='staff';let nlArm=0;$('newlink').onclick=async()=>{if(!nlArm){nlArm=1;$('newlink').textContent='متأكد؟ الرابط الحالي يتوقف';return}nlArm=0;$('newlink').textContent='سوي رابط جديد';try{await api('new-link',{});await load();toast('صار رابط جديد')}catch(x){toast(errText(x))}};
 $('logout').onclick=async()=>{try{await api('logout',{});setToken('');all=[];rev=0;loaded=false;location.hash='';setRole(false);merge();gate('login')}catch(x){toast(errText(x))}};
 setInterval(()=>{if(!document.hidden&&!$('app').hidden)load()},PAGE==='manager'?30000:60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+// يعرض آخر نسخة محفوظة رأساً، وبعدها يجيب الجديد
+let c=null;if(PAGE==='staff'&&tokenMem)try{c=JSON.parse(store.get('sr_cache'))}catch{}
+if(c?.staff){all=c.notes;extra=c.depts;staff=c.staff;setRole(false);gate('app');applyMe();merge();drawStaff()}else show($('sys'),'جاري التحميل…');
 load();
 draw();
 }
